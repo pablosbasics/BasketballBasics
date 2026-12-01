@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basketball Basics – Regeln, Taktik, Training & Coaching</title>
+<meta name="description" content="Basketball verständlich erklärt: Regeln, Angriffs- und Verteidigungstaktiken mit interaktivem Simulator, Übungen, Coaching-Wissen und ein Glossar mit über 100 Begriffen.">
+<meta name="theme-color" content="#0f1115">
+<meta property="og:title" content="Basketball Basics">
+<meta property="og:description" content="Regeln, Taktik, Training und Coaching – verständlich erklärt, mit interaktivem Spielzug-Simulator.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>">
+<style>
+:root{
+  --ink:#0f1115;--bg:#f5f6f8;--card:#fff;--soft:#f1f3f6;--muted:#5b6270;--line:#e3e6eb;
+  --red:#c8102e;--blue:#1d428a;--orange:#f26b1d;--green:#15803d;
+  --r:14px;--hh:64px;--shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.6}
+img,svg,canvas{max-width:100%}
+a{color:var(--blue)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:50;border:0;font:inherit;font-weight:700}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+/* ---------- Kopfzeile ---------- */
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;padding-top:env(safe-area-inset-top,0)}
+.bar{max-width:1140px;margin:auto;display:flex;align-items:center;gap:18px;padding:0 16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.1rem;letter-spacing:.02em;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap;padding:14px 0}
+.brand span{color:var(--orange)}
+nav.main{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1;justify-content:flex-end}
+nav.main::-webkit-scrollbar{display:none}
+nav.main a{flex:none;scroll-snap-align:start;color:#cfd3da;text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 12px;border-radius:999px;white-space:nowrap}
+nav.main a:hover{color:#fff;background:#1f232b}
+nav.main a[aria-current="page"]{background:var(--orange);color:#fff}
+@media (max-width:900px){
+  .bar{flex-wrap:wrap;gap:0;padding:0}
+  .brand{padding:10px 16px 4px}
+  nav.main{flex-basis:100%;justify-content:flex-start;padding:4px 12px 10px;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+}
+
+/* ---------- Layout ---------- */
+main{max-width:1140px;margin:auto;padding:22px 16px 64px}
+main>section{display:none;animation:fade .25s ease}
+main>section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.08;font-weight:900;letter-spacing:-.02em;margin:.1em 0 .35em}
+h2{font-size:clamp(1.3rem,3.6vw,1.65rem);line-height:1.2;font-weight:850;letter-spacing:-.01em;margin:2.2em 0 .7em;scroll-margin-top:calc(var(--hh) + 14px)}
+h2 .kicker{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:800;margin-bottom:4px}
+h3{font-size:1.08rem;margin:1em 0 .35em;line-height:1.3}
+h4{margin:0 0 .3em;font-size:1.05rem}
+p{margin:.55em 0}
+ul,ol{padding-left:1.25em;margin:.5em 0}
+li{margin:.3em 0}
+.lead{font-size:1.1rem;color:#2b303a;max-width:70ch}
+.muted{color:var(--muted);font-size:.94rem}
+.source{font-size:.82rem;color:var(--muted);margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.grid>.card{margin:0}
+.grid.tight{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px 16px;font-size:.95rem;margin:14px 0}
+.note.blue{background:#eef3fb;border-color:#cfdcf2}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.03em;padding:2px 9px;border-radius:999px;background:var(--soft);color:#333;vertical-align:2px;white-space:nowrap}
+.tag.easy{background:#dcfce7;color:#166534}.tag.mid{background:#fef3c7;color:#92400e}.tag.hard{background:#fee2e2;color:#991b1b}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;text-decoration:none;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(.95)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+.btn.small{padding:8px 14px;min-height:38px;font-size:.9rem}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer}
+
+/* Inhaltsverzeichnis je Bereich */
+.toc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 10px;margin:6px 0 0;mask-image:linear-gradient(90deg,#000 90%,transparent)}
+.toc::-webkit-scrollbar{display:none}
+.toc button{flex:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem;font-weight:700;color:var(--ink);cursor:pointer;min-height:40px}
+.toc button:hover{border-color:var(--ink)}
+
+/* Akkordeons */
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;box-shadow:var(--shadow);overflow:hidden}
+details.acc>summary{list-style:none;cursor:pointer;padding:15px 48px 15px 18px;font-weight:800;position:relative;min-height:52px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";position:absolute;right:20px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details.acc[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+details.acc>summary small{font-weight:600;color:var(--muted);font-size:.85rem;flex-basis:100%}
+.acc-b{padding:0 18px 16px;border-top:1px solid var(--line)}
+.acc-b>:first-child{margin-top:12px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(120% 140% at 100% 0%,#3a1c0c 0%,#15171c 55%,#0f1115 100%);color:#fff;padding:clamp(26px,6vw,56px);margin-bottom:22px}
+.hero h1{color:#fff;max-width:15ch}
+.hero .lead{color:#d6d9df}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hero svg.court{position:absolute;right:-60px;bottom:-40px;width:min(440px,70%);opacity:.22;pointer-events:none}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pills span{font-size:.82rem;font-weight:700;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.09);color:#e8eaee}
+
+/* Kacheln */
+.tile{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--orange)}
+.tile .ico{font-size:1.6rem;line-height:1}
+.tile h3{margin:.45em 0 .2em}
+.tile p{margin:0;color:var(--muted);font-size:.94rem}
+.tile .for{display:block;margin-top:10px;font-size:.8rem;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.steps4{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));padding:0;list-style:none}
+.steps4 li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 16px 60px;position:relative;margin:0}
+.steps4 li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;display:grid;place-items:center}
+
+/* Kennzahlen */
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.65rem;line-height:1.1;font-weight:900;color:var(--red);letter-spacing:-.02em}
+.stat span{font-size:.88rem;color:#333;display:block;margin-top:4px;line-height:1.35}
+
+/* Regelzeilen */
+.rules{display:grid;gap:0}
+.rule{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 18px}
+.rule:last-child{border-bottom:0}
+.rule dt{font-weight:800}
+.rule dd{margin:0}
+.rule dd em{font-style:normal;font-weight:700;display:block}
+.rule dd span{color:var(--muted);font-size:.94rem}
+@media (max-width:640px){.rule{grid-template-columns:1fr}}
+
+/* Spielzug-Karten */
+.play{display:flex;flex-direction:column;gap:6px}
+.play .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.play h3{margin:0}
+.play p{margin:0;color:#333;font-size:.95rem;flex:1}
+.play .btn{align-self:flex-start;margin-top:8px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:.9rem;flex:none}
+.pos{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.pos:last-child{border-bottom:0}
+.pos p{margin:0}
+
+/* Simulatoren */
+.zs-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+@media (max-width:860px){.zs-grid{grid-template-columns:1fr;gap:12px}}
+@media (min-width:861px){.zs-grid>.stage{position:sticky;top:calc(var(--hh) + 14px)}}
+.zs canvas{display:block;width:100%;aspect-ratio:15/14;border-radius:12px;border:2px solid #222;background:#f7f7f7;touch-action:pan-y;cursor:pointer}
+.zs-btn{background:#fff;color:#111;border:1px solid #cdd2da;border-radius:10px;padding:8px 12px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;min-height:40px}
+.zs-btn:hover:not(:disabled){border-color:var(--ink)}
+.zs-btn:disabled{opacity:.4;cursor:default}
+.zs-btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.zs-btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.sim-top{display:grid;gap:10px;grid-template-columns:auto minmax(0,1fr);align-items:center}
+@media (max-width:640px){.sim-top{grid-template-columns:1fr}}
+.select{width:100%;font:inherit;font-weight:700;padding:9px 12px;border-radius:10px;border:1px solid #cdd2da;background:#fff;min-height:42px}
+.sim-nav{display:flex;align-items:center;gap:8px;margin-top:10px}
+.sim-nav .steps{display:flex;gap:5px;flex:1;justify-content:center}
+.sim-nav .steps .zs-btn{width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;font-size:.85rem}
+#zsPrev{min-width:44px}
+.zs-panel{background:var(--soft);border-radius:12px;padding:14px 16px}
+.zs-panel p{margin:.45em 0}
+.who{border-left:4px solid var(--red);padding:2px 0 2px 10px;margin:10px 0}
+.who.def{border-color:#1e6fd9}
+.who b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.zs-label{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:14px 0 6px}
+.zs-hint{font-size:.88rem;color:var(--muted);margin:8px 0 0}
+.zs-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.83rem;color:var(--muted);margin-top:12px}
+.zs-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.zs-badge{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:99px;padding:1px 10px;font-size:.85rem;font-weight:700;background:#fff}
+.zs-chk{display:flex;gap:8px;align-items:center;font-size:.9rem;margin-top:10px;cursor:pointer}
+.zs-chk input{width:18px;height:18px}
+.tipbox{font-size:.9rem;background:#fff;border-radius:10px;padding:10px 12px;margin-top:10px}
+.diagram{margin:6px 0}
+
+/* Übungen */
+.ex{display:flex;flex-direction:column;gap:6px}
+.ex h3{margin:0}
+.ex .dose{font-weight:800;color:var(--red);font-size:.9rem}
+.ex p{margin:0;font-size:.95rem}
+
+/* Glossar */
+.gl-tools{position:sticky;top:var(--hh);z-index:5;background:var(--bg);padding:10px 0 6px;margin:0 -2px}
+.search{width:100%;font:inherit;padding:13px 16px 13px 44px;border-radius:12px;border:1px solid #cdd2da;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%235b6270' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") 14px 50% no-repeat;min-height:48px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;min-height:36px}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gl-group h2{margin-top:1.4em}
+.gl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:28px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:4px 18px;box-shadow:var(--shadow)}
+.entry{padding:11px 0;border-bottom:1px solid var(--line)}
+.entry b{display:block}
+.entry span{color:#3a3f48;font-size:.94rem}
+.gl-count{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+
+/* Spiel */
+.game-box{background:#f7f7f7;border:2px solid #222;border-radius:14px;overflow:hidden;max-width:720px;margin:14px auto}
+.game-box canvas{display:block;width:100%;height:auto;aspect-ratio:600/240;touch-action:manipulation;cursor:pointer}
+
+/* Footer */
+footer{background:var(--ink);color:#aab0ba;font-size:.9rem;padding:30px 16px calc(30px + env(safe-area-inset-bottom,0))}
+footer .in{max-width:1140px;margin:auto;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer a{color:#fff}
+footer b{color:#fff;display:block;margin-bottom:6px}
+footer p{margin:.3em 0}
+.totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0));width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:1.2rem;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:15}
+.totop.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<button class="skip" data-scroll="inhalt">Zum Inhalt springen</button>
+<header>
+  <div class="bar">
+    <a class="brand" href="#start">🏀 Basketball<span>Basics</span></a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a href="#start">Start</a>
+      <a href="#regeln">Regeln</a>
+      <a href="#angriff">Angriff</a>
+      <a href="#verteidigung">Verteidigung</a>
+      <a href="#uebungen">Übungen</a>
+      <a href="#coaching">Coaching</a>
+      <a href="#glossar">Glossar</a>
+      <a href="#spiel">Freiwurf-Spiel</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- ================= START ================= -->
+<section id="seite-start" data-title="Start">
+  <div class="hero">
+    <svg class="court" viewBox="0 0 500 470" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4"><rect x="2" y="2" width="496" height="466"/><rect x="170" y="2" width="160" height="190"/><circle cx="250" cy="190" r="60"/><path d="M30 2v43a220 220 0 0 0 440 0V2"/><circle cx="250" cy="45" r="10"/><path d="M220 30h60"/></svg>
+    <h1>Basketball verstehen, spielen und besser werden</h1>
+    <p class="lead">Regeln, Spielzüge, Training und Coaching – verständlich erklärt und ohne Vorwissen. Mit interaktivem Simulator, der zeigt, wie sich Angriff und Verteidigung bewegen.</p>
+    <div class="cta-row">
+      <a class="btn" href="#regeln">Mit den Regeln starten</a>
+      <a class="btn ghost" href="#angriff">Spielzüge ansehen</a>
+    </div>
+    <div class="pills"><span>FIBA-Regeln 2026</span><span>10 Spielzüge im Simulator</span><span>115 Begriffe im Glossar</span></div>
+  </div>
+
+  <h2><span class="kicker">Bereiche</span>Was dich hier erwartet</h2>
+  <div class="grid">
+    <a class="tile" href="#regeln"><span class="ico">📘</span><h3>Regeln</h3><p>Die wichtigsten Zahlen auf einen Blick, dazu ein Nachschlagewerk und die BBL-Bestimmungen 2026/27.</p><span class="for">Für Einsteiger & Fans</span></a>
+    <a class="tile" href="#angriff"><span class="ico">🎯</span><h3>Angriff</h3><p>Prinzipien, Positionen und zehn Spielzüge – Schritt für Schritt im Simulator.</p><span class="for">Für Fans & Spieler</span></a>
+    <a class="tile" href="#verteidigung"><span class="ico">🛡️</span><h3>Verteidigung</h3><p>Mann-Mann, Zonen, Pick-and-Roll-Defense und Pressing – mit Zonen-Simulation zum Ausprobieren.</p><span class="for">Für Spieler & Trainer</span></a>
+    <a class="tile" href="#uebungen"><span class="ico">🏋️</span><h3>Übungen</h3><p>Dribbling, Wurf, Stabilität, Kraft und Sprungkraft mit klaren Mengenangaben.</p><span class="for">Für Spieler</span></a>
+    <a class="tile" href="#coaching"><span class="ico">📋</span><h3>Coaching</h3><p>Wie Lernen funktioniert, wie du führst und wie du an dir selbst arbeitest.</p><span class="for">Für Trainer & Eltern</span></a>
+    <a class="tile" href="#glossar"><span class="ico">📖</span><h3>Glossar</h3><p>Von Airball bis Triple-Double – durchsuchbar und nach Themen gefiltert.</p><span class="for">Für alle</span></a>
+  </div>
+
+  <h2><span class="kicker">Einstieg</span>In vier Schritten zum Durchblick</h2>
+  <ol class="steps4">
+    <li><strong>Spiel ansehen</strong><br><span class="muted">Achte auf Ballbesitz, Fouls und Auszeiten.</span></li>
+    <li><strong>Regeln überfliegen</strong><br><span class="muted">Die Kennzahlen reichen für den Anfang.</span></li>
+    <li><strong>Spielzug durchklicken</strong><br><span class="muted">Starte im Simulator mit dem Pick and Roll.</span></li>
+    <li><strong>Selbst üben</strong><br><span class="muted">Schon 10 Minuten am Tag bringen dich weiter.</span></li>
+  </ol>
+
+  <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between">
+    <div><h3 style="margin:0">🎮 Kurze Pause gefällig?</h3><p class="muted" style="margin:.2em 0 0">Teste dein Timing in der Freiwurf-Challenge.</p></div>
+    <a class="btn small" href="#spiel">Jetzt spielen</a>
+  </div>
+  <p class="muted">Alle Angaben beziehen sich auf die FIBA-Regeln, die in Europa und bei Nationalmannschaften gelten. Die NBA weicht in einigen Punkten ab.</p>
+</section>
+
+<!-- ================= REGELN ================= -->
+<section id="seite-regeln" data-title="Regeln">
+  <h1>Regeln</h1>
+  <p class="lead">Zwei Teams mit je fünf Spielern versuchen, den Ball in den gegnerischen Korb zu werfen. Diese Zahlen musst du kennen – der Rest steht im Nachschlagewerk.</p>
+  <div class="toc"><button data-scroll="r-zahlen">Auf einen Blick</button><button data-scroll="r-ref">Nachschlagewerk</button><button data-scroll="r-bbl">BBL 2026/27</button></div>
+
+  <h2 id="r-zahlen"><span class="kicker">Auf einen Blick</span>Die wichtigsten Zahlen</h2>
+  <div class="grid tight">
+    <div class="stat"><b>5</b><span>Spieler pro Team auf dem Feld</span></div>
+    <div class="stat"><b>4 × 10</b><span>Minuten Spielzeit (Viertel)</span></div>
+    <div class="stat"><b>5 min</b><span>Verlängerung bei Gleichstand</span></div>
+    <div class="stat"><b>1 · 2 · 3</b><span>Punkte: Freiwurf · innerhalb · hinter der Dreierlinie</span></div>
+    <div class="stat"><b>24 s</b><span>Angriffszeit bis zum Wurf</span></div>
+    <div class="stat"><b>8 s</b><span>um den Ball ins Vorfeld zu bringen</span></div>
+    <div class="stat"><b>3 s</b><span>maximal in der gegnerischen Zone</span></div>
+    <div class="stat"><b>5</b><span>persönliche Fouls – dann ist ein Spieler raus</span></div>
+  </div>
+
+  <h2 id="r-ref"><span class="kicker">Nachschlagewerk</span>Regeln nach Themen</h2>
+  <p class="muted">Vereinfachte Übersicht des 5-gegen-5-Basketballs. Tippe auf ein Thema, um es aufzuklappen.</p>
+
+  <details class="acc" open><summary>⏱️ Zeit und Spielablauf</summary><div class="acc-b"><dl class="rules">
+    <div class="rule"><dt>Spielzeit</dt><dd><em>4 Viertel à 10 Minuten</em><span>Die Spieluhr stoppt bei bestimmten Unterbrechungen.</span></dd></div>
+    <div class="rule"><dt>Verlängerung</dt><dd><em>Jeweils 5 Minuten</em><span>Bei Gleichstand folgt eine Verlängerung, weitere sind möglich.</span></dd></div>
+    <div class="rule"><dt>Sprungball</dt><dd><em>Spielbeginn</em><span>Danach wird der Ball meist über den wechselnden Ballbesitz vergeben.</span></dd></div>
+    <div class="rule"><dt>Einwurf</dt><dd><em>Ball kommt von außen ins Spiel</em><span>Ort, Zeitvorgaben und Verhalten der Spieler sind geregelt.</span></dd></div>
+    <div class="rule"><dt>Auszeiten und Wechsel</dt><dd><em>Nur bei zulässigen Unterbrechungen</em><span>Jedes Team hat eine begrenzte Zahl an Auszeiten. Gewechselt wird nicht beliebig während des laufenden Spiels.</span></dd></div>
+  </dl></div></details>
+
+  <details class="acc"><summary>🏀 Ball bewegen und Zeitregeln</summary><div class="acc-b"><dl class="rules">
+    <div class="rule"><dt>Dribbling</dt><dd><em>Ball nur durch Prellen bewegen</em><span>Wer nach Ende des Dribblings erneut prellt, begeht ein Doppeldribbling.</span></dd></div>
+    <div class="rule"><dt>Schrittfehler</dt><dd><em>Begrenzte Schritte mit dem Ball</em><span>Wer den Ball hält, darf nur wenige Schritte machen, bevor er passt oder wirft.</span></dd></div>
+    <div class="rule"><dt>24-Sekunden-Regel</dt><dd><em>Angriffszeit</em><span>Innerhalb der Frist muss ein regelkonformer Wurfversuch erfolgen.</span></dd></div>
+    <div class="rule"><dt>8-Sekunden-Regel</dt><dd><em>Rückfeld verlassen</em><span>Der Ball muss in 8 Sekunden ins Vorfeld. Danach darf er nicht zurück ins Rückfeld.</span></dd></div>
+    <div class="rule"><dt>3-Sekunden-Regel</dt><dd><em>Max. 3 Sekunden in der gegnerischen Zone</em><span>Gilt, solange das eigene Team vorne kontrolliert den Ball besitzt.</span></dd></div>
+    <div class="rule"><dt>5-Sekunden-Regel</dt><dd><em>In bestimmten Situationen</em><span>Etwa bei einem eng bewachten Spieler mit Ball oder beim Einwurf.</span></dd></div>
+    <div class="rule"><dt>Ausball</dt><dd><em>Ball oder Ballführer berührt die Begrenzung</em><span>Das andere Team erhält in der Regel den Einwurf.</span></dd></div>
+  </dl></div></details>
+
+  <details class="acc"><summary>✋ Fouls</summary><div class="acc-b"><dl class="rules">
+    <div class="rule"><dt>Körperkontakt</dt><dd><em>Unerlaubter Kontakt kann ein Foul sein</em><span>Entscheidend sind Position, Bewegung und Art des Kontakts.</span></dd></div>
+    <div class="rule"><dt>Persönliche Fouls</dt><dd><em>Fünf pro Spieler</em><span>Danach ist der Spieler ausgeschieden.</span></dd></div>
+    <div class="rule"><dt>Teamfouls</dt><dd><em>Strafe ab dem fünften Teamfoul im Viertel</em><span>Nach dem vierten Teamfoul gibt es grundsätzlich Freiwürfe für den Gegner; Ausnahmen gelten.</span></dd></div>
+    <div class="rule"><dt>Unsportliches Foul</dt><dd><em>Gesondert bewerteter Kontakt</em><span>Es können Freiwürfe und Ballbesitz folgen.</span></dd></div>
+    <div class="rule"><dt>Technisches Foul</dt><dd><em>Unsportliches Verhalten ohne Körperkontakt</em><span>Die Strafe richtet sich nach Regel und Situation.</span></dd></div>
+  </dl></div></details>
+
+  <details class="acc"><summary>🎯 Punkte und Korb</summary><div class="acc-b"><dl class="rules">
+    <div class="rule"><dt>Punktwertung</dt><dd><em>1, 2 oder 3 Punkte</em><span>Freiwurf 1, Wurf innerhalb der Dreierlinie 2, von außerhalb 3.</span></dd></div>
+    <div class="rule"><dt>Korbinterferenz / Goaltending</dt><dd><em>Ball darf am Korb nicht berührt werden</em><span>Weder auf dem Weg nach unten zum Korb noch am oder im Ring.</span></dd></div>
+  </dl></div></details>
+  <p class="source">Quelle: FIBA-Basketballregeln 2026 und offizielle Regelinterpretationen 2026 (fiba.basketball; Downloads des DBB, dbb.de). Vereinfacht, ersetzt nicht die offiziellen Regeln.</p>
+
+  <h2 id="r-bbl"><span class="kicker">Profiliga</span>Bundesliga-Bestimmungen 2026/27</h2>
+  <details class="acc"><summary>BBL-Spielordnung: was zusätzlich gilt<small>Ergänzt die FIBA-Regeln um Ligabestimmungen</small></summary><div class="acc-b"><dl class="rules">
+    <div class="rule"><dt>Regelgrundlage</dt><dd><em>FIBA-Regeln inkl. Interpretationen</em><span>Soweit die BBL nichts anderes bestimmt.</span></dd></div>
+    <div class="rule"><dt>Spielerregistrierung</dt><dd><em>Teilnahme- und Einsatzberechtigungen</em><span>Nicht jeder vertraglich gebundene Spieler darf automatisch eingesetzt werden.</span></dd></div>
+    <div class="rule"><dt>Mannschaftsmeldung</dt><dd><em>Bis zu 20 Spieler auf dem Meldebogen</em><span>Die Meldezahl ist nicht die Zahl der gleichzeitig spielenden Spieler.</span></dd></div>
+    <div class="rule"><dt>Local Player</dt><dd><em>Einstufung nach Ausbildungs- und Teilnahmebedingungen</em><span>Der Status richtet sich nach der Spielordnung.</span></dd></div>
+    <div class="rule"><dt>Ausländische Spieler</dt><dd><em>Keine Saison-Gesamtgrenze; Einschränkungen je Spiel möglich</em><span>Für die Einsatzplanung zusätzlich die Ausschreibung prüfen.</span></dd></div>
+    <div class="rule"><dt>Tabellenwertung</dt><dd><em>Sieg +2, Niederlage −2 Wertungspunkte</em><span>Die Platzierung richtet sich nach den Wertungspunkten.</span></dd></div>
+    <div class="rule"><dt>Gleichstand</dt><dd><em>Direkter Vergleich → Korbdifferenz der Direktduelle → Gesamtkorbdifferenz → Korbquotient → ggf. Los</em><span>Die Reihenfolge ist verbindlich.</span></dd></div>
+    <div class="rule"><dt>Spieljury und Sanktionen</dt><dd><em>Eigene Spieljuryordnungen und Strafenkatalog</em><span>Nicht jeder Vorfall wird nur nach den Spielregeln beurteilt.</span></dd></div>
+  </dl>
+  <p class="source">Quellen: BBL-Spielordnung 2026/27 (u. a. §§ 1, 5, 7, 16, 20), Ausschreibung Deutsche Meisterschaft 2026/27, Strafenkatalog und Spieljuryordnungen (easycredit-bbl.de). Verabschiedet am 30. Juni 2026.</p>
+  </div></details>
+</section>
+
+<!-- ================= ANGRIFF ================= -->
+<section id="seite-angriff" data-title="Angriff">
+  <h1>Angriff</h1>
+  <p class="lead">Ziel jedes Angriffs: dem Gegner Entscheidungen so schwer machen, bis ein Spieler einen guten Wurf bekommt. Dafür brauchst du keine komplizierten Spielzüge, sondern vier Prinzipien.</p>
+  <div class="toc"><button data-scroll="a-prinzip">Prinzipien</button><button data-scroll="a-pos">Positionen</button><button data-scroll="a-sys">Spielzüge</button><button data-scroll="a-sim">Simulator</button></div>
+
+  <h2 id="a-prinzip"><span class="kicker">Grundlagen</span>Vier Prinzipien, die jede Offense trägt</h2>
+  <div class="grid">
+    <div class="card"><h3>↔️ Raum schaffen</h3><p class="muted"><strong>Spacing:</strong> Verteilt euch, damit Verteidiger nicht in der Zone zusammenstehen. Faustregel: 3–4 Meter Abstand zum nächsten Mitspieler.</p></div>
+    <div class="card"><h3>🔁 Ball bewegen</h3><p class="muted"><strong>Passing:</strong> Nach jedem Pass muss sich die Verteidigung neu orientieren – genau dann entstehen Lücken.</p></div>
+    <div class="card"><h3>🏃 Ohne Ball bewegen</h3><p class="muted"><strong>Cutting & Screening:</strong> Laufen, um Platz zu schaffen, oder einen Block stellen, damit ein Mitspieler freikommt.</p></div>
+    <div class="card"><h3>👀 Lesen</h3><p class="muted"><strong>Reading:</strong> Der Ballführer schaut, wie der Verteidiger reagiert – und entscheidet: ziehen, passen oder werfen.</p></div>
+  </div>
+
+  <h2 id="a-pos"><span class="kicker">Rollen</span>Die fünf Positionen</h2>
+  <div class="card">
+    <div class="pos"><span class="num">1</span><p><strong>Point Guard (PG)</strong> – Spielaufbauer. Bringt den Ball nach vorne, sagt Spielzüge an, trifft die meisten Entscheidungen.</p></div>
+    <div class="pos"><span class="num">2</span><p><strong>Shooting Guard (SG)</strong> – oft der beste Schütze. Nutzt Pässe, Cuts und freie Räume für Würfe.</p></div>
+    <div class="pos"><span class="num">3</span><p><strong>Small Forward (SF)</strong> – vielseitig. Wirft, zieht zum Korb und füllt Lücken.</p></div>
+    <div class="pos"><span class="num">4</span><p><strong>Power Forward (PF)</strong> – stellt Blocks, rollt zum Korb, holt Rebounds.</p></div>
+    <div class="pos"><span class="num">5</span><p><strong>Center (C)</strong> – Korbspezialist. Stellt Blocks, schließt in Korbnähe ab, sichert Rebounds.</p></div>
+    <p class="muted">Positionen beschreiben Aufgaben, keine starren Rollen: Ein Center darf werfen, ein Point Guard ohne Ball schneiden.</p>
+  </div>
+
+  <h2 id="a-sys"><span class="kicker">Systeme</span>Die 10 wichtigsten Spielzüge</h2>
+  <p class="muted">Beginne mit den einfachen Systemen. Jeder Spielzug lässt sich im Simulator Schritt für Schritt ansehen.</p>
+  <div class="grid">
+    <div class="card play"><div class="top"><h3>Pick and Roll</h3><span class="tag easy">Einfach–mittel</span></div><p>Ein Block bindet den Verteidiger des Ballführers. Der Center rollt zum Korb, der Ballführer zieht, passt zum Roller oder nach außen.</p><button class="btn small line" data-showplay="pnr">▶ Im Simulator</button></div>
+    <div class="card play"><div class="top"><h3>Give and Go</h3><span class="tag easy">Einfach</span></div><p>Pass, sofort zum Korb laufen, Rückpass bekommen. Lebt davon, dass der Verteidiger dem Ball nachschaut.</p><button class="btn small line" data-showplay="gag">▶ Im Simulator</button></div>
+    <div class="card play"><div class="top"><h3>Pass and Cut (5-Out)</h3><span class="tag easy">Einfach–mittel</span></div><p>Alle fünf stehen außen, die Zone bleibt leer. Nach jedem Pass schneidet der Passgeber zum Korb.</p><button class="btn small line" data-showplay="passcut">▶ Im Simulator</button></div>
+    <div class="card play"><div class="top"><h3>Motion Offense</h3><span class="tag mid">Mittel</span></div><p>Kein fester Ablauf, sondern Prinzipien: Abstand halten, nach jedem Pass bewegen, Blocks nutzen.</p><button class="btn small line" data-showplay="motion">▶ Im Simulator</button></div>
+    <div class="card play"><div class="top"><h3>Horns</h3><span class="tag mid">Mittel</span></div><p>Zwei Big Men an den hohen Blocks. Die Verteidigung muss früh entscheiden, welchen Block sie verteidigt.</p><button class="btn small line" data-showplay="horns">▶ Im Simulator</button></div>
+    <div class="card play"><div class="top"><h3>Dribble Handoff (DHO)</h3><span class="tag mid">Mittel</span></div><p>Übergabe in Bewegung wirkt wie ein kurzer Block. Der Ballführer greift die entstehende Lücke an.</p><button class="btn small line" data-showplay="dho">▶ Im Simulator</button></div>
+    <div class="card play"><div class="top"><h3>Floppy / Shooter Screen</h3><span class="tag mid">Mittel</span></div><p>Der beste Werfer läuft um mehrere Blocks und bekommt den Ball frei für den Wurf.</p><button class="btn small line" data-showplay="floppy">▶ Im Simulator</button></div>
+    <div class="card play"><div class="top"><h3>Post-Up</h3><span class="tag easy">Einfach–mittel</span></div><p>Ein starker Spieler arbeitet mit dem Rücken zum Korb. Hilft der Gegner doppelt, wird ein Außenspieler frei.</p><button class="btn small line" data-showplay="postup">▶ Im Simulator</button></div>
+    <div class="card play"><div class="top"><h3>Spain Pick and Roll</h3><span class="tag hard">Fortgeschritten</span></div><p>Pick and Roll plus zweiter Block gegen den Verteidiger des rollenden Centers.</p><button class="btn small line" data-showplay="spain">▶ Im Simulator</button></div>
+    <div class="card play"><div class="top"><h3>Fast Break</h3><span class="tag easy">Einfach–mittel</span></div><p>Nach Rebound oder Ballgewinn sofort angreifen – auf drei Laufspuren, bevor die Verteidigung steht.</p><button class="btn small line" data-showplay="fastbreak">▶ Im Simulator</button></div>
+  </div>
+
+  <h2 id="a-sim"><span class="kicker">Interaktiv</span>Spielzug-Simulator</h2>
+  <div class="card zs" id="zsAttCard">
+    <div class="sim-top">
+      <div class="seg" role="group" aria-label="Verteidigung wählen"><button type="button" class="zs-btn" id="zsModeMan">Mann-Mann</button><button type="button" class="zs-btn" id="zsModeZ32">3–2-Zone</button><button type="button" class="zs-btn" id="zsModeZ23">2–3-Zone</button></div>
+      <div><label class="sr-only" for="zsPlaySel">Spielzug</label><select id="zsPlaySel" class="select"></select></div>
+    </div>
+    <p class="zs-hint" id="zsZoneNote" hidden>Gegen Zonen helfen Spielzüge mit viel Ballbewegung. Give and Go, Blocks und Floppy sind für Mann-Mann gedacht.</p>
+    <div class="zs-grid">
+      <div class="stage">
+        <canvas id="zsAtt" tabindex="0" aria-label="Halbfeld mit Angreifern, Verteidigern und Ball"></canvas>
+        <div class="sim-nav">
+          <button type="button" class="zs-btn" id="zsPrev" aria-label="Vorheriger Schritt">‹</button>
+          <div class="steps" id="zsSteps"></div>
+          <button type="button" class="zs-btn primary" id="zsNext" aria-label="Nächster Schritt">Weiter ›</button>
+        </div>
+      </div>
+      <div class="zs-panel" aria-live="polite">
+        <h4 id="zsAttTitle"></h4>
+        <div class="who"><b>Angriff</b><span id="zsAtkText"></span></div>
+        <div class="who def" id="zsDefBox"><b id="zsDefLabel">Verteidigung</b><span id="zsDefText"></span></div>
+        <p><span class="zs-badge" id="zsOpen"></span></p>
+        <div class="tipbox">💡 <span id="zsTip"></span></div>
+        <div class="seg" style="margin-top:12px;align-items:center"><button type="button" class="zs-btn" id="zsAuto">▶ Automatisch</button><label class="zs-chk" style="margin:0 0 0 6px"><input type="checkbox" id="zsHideDef"> Verteidigung ausblenden</label></div>
+        <div class="zs-legend"><span><i class="zs-dot" style="background:#e53935"></i>Angreifer O1–O5</span><span><i class="zs-dot" style="background:#1e6fd9"></i>Verteidiger 1–5</span><span><i class="zs-dot" style="border:2px dashed #15803d"></i>frei (kein Verteidiger &lt; 2 m)</span><span>Rote Pfeile = Laufweg, orange = Pass</span></div>
+      </div>
+    </div>
+    <p class="zs-hint">Tippe auf das Feld oder nutze die Pfeiltasten ← →. Wie sich eine Zone nach dem Ball bewegt, kannst du in der <a href="#verteidigung" data-goto="v-zone">Zonen-Simulation</a> selbst ausprobieren.</p>
+  </div>
+  <p class="source">Quelle: eigene Ausarbeitung. Bewegungen vereinfacht dargestellt.</p>
+</section>
+
+<!-- ================= VERTEIDIGUNG ================= -->
+<section id="seite-verteidigung" data-title="Verteidigung">
+  <h1>Verteidigung</h1>
+  <p class="lead">Gute Defense entsteht durch Kommunikation, Vertrauen und Disziplin. Fünf Spieler verteidigen wie eine Einheit: Wird einer geschlagen, hilft der nächste, die anderen sichern ab.</p>
+  <div class="toc"><button data-scroll="v-basis">Grundlagen</button><button data-scroll="v-mann">Mann-Mann</button><button data-scroll="v-zone">Zone</button><button data-scroll="v-pnr">Pick and Roll</button><button data-scroll="v-press">Press & Trap</button><button data-scroll="v-einzel">Einzelaktionen</button><button data-scroll="v-wahl">Welche passt?</button></div>
+
+  <h2 id="v-basis"><span class="kicker">Grundlagen</span>Vier Bausteine jeder Defense</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Grundstellung</h3><ul><li>Füße schulterbreit, Knie gebeugt, Hüfte tief</li><li>Gewicht auf dem Vorderfuß, Hände aktiv</li><li>Kurze Seitschritte, Füße nicht kreuzen</li></ul><p class="muted"><strong>Ziel:</strong> Vor dem Angreifer bleiben statt hinterherzulaufen.</p></div>
+    <div class="card"><h3>2. Ballverteidigung</h3><ul><li>Zwischen Ballführer und Korb stehen</li><li>Abstand: Wurf erschweren, Drive bremsen</li><li>Mit den Füßen reagieren, nicht mit den Armen</li></ul><p class="muted"><strong>Ziel:</strong> Den Ballführer kontrollieren, ohne unnötige Fouls.</p></div>
+    <div class="card"><h3>3. Help Defense</h3><ul><li>Ohne Ball so stehen, dass du Drives stoppen kannst</li><li>Laut „Help!“ oder „Drive!“ rufen</li><li>Danach sofort zum eigenen Gegner zurück</li></ul><p class="muted"><strong>Ziel:</strong> Ein geschlagener Verteidiger führt nicht zum freien Korbleger.</p></div>
+    <div class="card"><h3>4. Box-out und Rebound</h3><ul><li>Beim Wurf zum Gegner drehen</li><li>Erst Gegner blockieren, dann Ball holen</li><li>Rebound mit zwei Händen sichern</li></ul><p class="muted"><strong>Ziel:</strong> Die Defense endet erst mit dem Ballbesitz.</p></div>
+  </div>
+
+  <h2 id="v-mann"><span class="kicker">System 1</span>Mann-Mann-Verteidigung</h2>
+  <div class="card">
+    <p><strong>Grundidee:</strong> Jeder verteidigt zunächst einen Gegenspieler – und alle helfen, sobald ein Angreifer seinen Verteidiger schlägt.</p>
+    <div class="diagram" data-play="mann"></div>
+    <h3>Was das Team gemeinsam macht</h3>
+    <ul>
+      <li>Nach jedem Pass bewegen sich alle fünf: zum Ball, zur Zuordnung, in die Help-Position.</li>
+      <li>Bei einem Drive helfen die Nächsten, die übrigen sichern Pässe ab.</li>
+      <li>Nach einem Pass nach außen sprinten alle zurück zu ihren Gegnern.</li>
+      <li>Bei jedem Wurf wird ausgeboxt.</li>
+    </ul>
+    <p><strong>Vorteil:</strong> Klare Verantwortung, ideal für die Grundlagen. <strong>Schwierigkeit:</strong> Alle müssen Ball und Gegner gleichzeitig sehen.</p>
+  </div>
+  <details class="acc"><summary>Aufgaben je Position</summary><div class="acc-b">
+    <div class="pos"><span class="num">1</span><p><strong>gegen den PG:</strong> Kontrollierter Druck, zur Seitenlinie lenken, keine Dribblings durch die Mitte, Screens früh ansagen.</p></div>
+    <div class="pos"><span class="num">2</span><p><strong>gegen den SG:</strong> Zwischen Gegner und Korb bleiben, Cuts verfolgen. Bei Screens gilt die Teamregel: durch, drüber oder wechseln.</p></div>
+    <div class="pos"><span class="num">3</span><p><strong>gegen den SF:</strong> Flügel kontrollieren, bei Drives helfen, ballfern etwas zur Mitte stehen.</p></div>
+    <div class="pos"><span class="num">4</span><p><strong>gegen den PF:</strong> Bereich an der Zone und High Post verteidigen, nach dem Wurf ausboxen.</p></div>
+    <div class="pos"><span class="num">5</span><p><strong>gegen den C:</strong> Korb und Low Post schützen, Drives ansagen, defensiven Rebound sichern.</p></div>
+    <p class="source">Quelle: jes-basketball.com (Abschnitt Mann-Mann).</p>
+  </div></details>
+
+  <h2 id="v-zone"><span class="kicker">System 2</span>Zonenverteidigung</h2>
+  <p>Bei der Zone verteidigen die Spieler Räume statt Gegner. Die Formation verschiebt sich mit dem Ball. <strong>Probier es aus:</strong> Bewege den Ball über das Feld und beobachte, wie die Zone reagiert.</p>
+  <div class="card zs">
+    <div class="zs-grid">
+      <div class="stage">
+        <canvas id="zsDef" tabindex="0" aria-label="Halbfeld mit Zone und fünf Angreifern. Ball mit Maus, Finger oder Pfeiltasten bewegen."></canvas>
+        <div class="zs-label">Ball direkt zu …</div>
+        <div class="seg" id="zsPre"></div>
+      </div>
+      <div class="zs-panel" aria-live="polite">
+        <div class="zs-label" style="margin-top:0">Zonenart</div><div class="seg" id="zsZoneKind"></div>
+        <h4 id="zsDefTitle" style="margin-top:14px">Ball oben</h4>
+        <p id="zsDText"></p>
+        <p><strong id="zsDefHolder"></strong><br><span class="zs-badge" id="zsDefOpen"></span></p>
+        <div class="zs-label">Aufstellung des Angriffs</div><div class="seg" id="zsForm"></div>
+        <label class="zs-chk"><input type="checkbox" id="zsShowZone" checked> Zonenform anzeigen</label>
+        <div class="zs-legend"><span><i class="zs-dot" style="background:#1e6fd9"></i>Verteidiger 1–5</span><span><i class="zs-dot" style="background:#e53935"></i>Angreifer O1–O5</span><span><i class="zs-dot" style="border:2px dashed #15803d"></i>frei</span><span>Grüne Linie = möglicher Pass</span></div>
+      </div>
+    </div>
+    <p class="zs-hint">Tippe aufs Feld, fahre mit der Maus darüber oder nutze die Pfeiltasten. Kommt der Ball nah an einen Angreifer, springt er zu ihm (Pass). <a href="#angriff" data-goto="a-sim">Wie der Angriff eine Zone knackt →</a></p>
+  </div>
+
+  <details class="acc"><summary>Zone 2–3: zwei vorne, drei hinten<small>Schützt Zone und Korb – gut für körperlich unterlegene Teams</small></summary><div class="acc-b">
+    <ol>
+      <li><strong>Vorne links (1):</strong> Verteidigt den Ball auf seiner Seite, lenkt nach außen, erschwert Pässe durch die Zone.</li>
+      <li><strong>Vorne rechts (2):</strong> Gegenüberliegende Seite. Ist der Ball weg, rückt er zur Mitte; spricht mit 1 den High Post ab.</li>
+      <li><strong>Hinten außen (3):</strong> Flügel und Ecke. Rückt bei einem Pass in die Ecke heraus.</li>
+      <li><strong>Hinten Mitte (4):</strong> Schützt den Korbbereich, hilft bei Drives, sichert Rebounds.</li>
+      <li><strong>Hinten (5):</strong> Wichtigster Korbschutz. Sagt Cuts an, entscheidet bei High-Post-Pässen schnell.</li>
+    </ol>
+    <p><strong>Schwächen:</strong> Gute Dreierschützen, schnelle Ballbewegung und Angriffe über den High Post.</p>
+  </div></details>
+  <details class="acc"><summary>Zone 3–2: drei außen, zwei innen<small>Besser gegen Teams mit vielen Würfen von außen</small></summary><div class="acc-b">
+    <ul>
+      <li><strong>Mitte oben (1):</strong> Druck auf den Ballführer, Ball auf eine Seite lenken, Pass in die Mitte erschweren.</li>
+      <li><strong>Rechts oben (2) / links oben (3):</strong> Verteidigen die Flügel, rücken bei Ballferne zur Mitte. Wer bei einem Pass in die Ecke herausrückt, muss vorab feststehen.</li>
+      <li><strong>Links hinten (4) / rechts hinten (5):</strong> Schützen Zone und Grundlinie, helfen bei Drives, achten auf Cuts von der schwachen Seite.</li>
+    </ul>
+    <p><strong>Schwächen:</strong> Unter dem Korb anfällig gegen gute Post-Spieler und Offensiv-Rebounder.</p>
+  </div></details>
+  <details class="acc"><summary>Zone 1–3–1<small>Provoziert Ballverluste – nur mit zuverlässiger Kommunikation</small></summary><div class="acc-b">
+    <ul>
+      <li><strong>Vorne (1):</strong> Stört den Aufbau, lenkt zur Seitenlinie.</li>
+      <li><strong>Seiten der Mittellinie (2, 4):</strong> Verteidigen die Flügel, schließen Passwege in die Ecken.</li>
+      <li><strong>Mitte (3):</strong> Kontrolliert High Post und zentralen Passweg.</li>
+      <li><strong>Hinten (5):</strong> Schützt den Korb, verteidigt Cuts hinter der Zone, warnt früh.</li>
+    </ul>
+    <p><strong>Schwächen:</strong> Ecken, Grundlinie und Offensiv-Rebounds, wenn die Rotation nicht klappt.</p>
+  </div></details>
+
+  <h2 id="v-pnr"><span class="kicker">Spezialfall</span>Pick and Roll verteidigen</h2>
+  <p>Ein Spieler dribbelt, ein Mitspieler stellt den Block. Legt <strong>vor dem Spiel</strong> fest, welche Variante ihr spielt – und trainiert zuerst nur eine.</p>
+  <details class="acc" open><summary>A · Drop – der Center bleibt zurück<small>Korb gut geschützt, aber Risiko für den Distanzwurf</small></summary><div class="acc-b"><ol>
+    <li><strong>Position 1:</strong> Kämpft über oder durch den Block, bleibt nah am Ballführer.</li>
+    <li><strong>Position 5:</strong> Bleibt tiefer Richtung Korb, stoppt den Drive, erholt sich zum Roller, sobald 1 zurück ist.</li>
+    <li><strong>Positionen 2 und 3:</strong> Helfen kurz bei Drives, achten auf freie Schützen.</li>
+    <li><strong>Position 4:</strong> Sichert den Pass zum rollenden Center und den Rebound.</li>
+  </ol></div></details>
+  <details class="acc"><summary>B · Hedge – der Große tritt heraus<small>Nimmt dem Ballführer Zeit, Roller kann frei werden</small></summary><div class="acc-b"><ol>
+    <li>Position 1 kämpft über den Block.</li>
+    <li>Position 5 tritt kurz heraus und stellt sich dem Ballführer in den Weg.</li>
+    <li>Position 1 schließt auf, Position 5 kehrt sofort zum Roller zurück.</li>
+    <li>Die übrigen drei sichern den Roll und freie Würfe ab.</li>
+  </ol></div></details>
+  <details class="acc"><summary>C · Switch – die Verteidiger wechseln<small>Schnell und einfach, aber Gefahr von Mismatches</small></summary><div class="acc-b"><ol>
+    <li>Beim Block ruft einer laut „Switch!“.</li>
+    <li>Position 1 übernimmt den Blocksteller, Position 5 den Ballführer.</li>
+    <li>Die anderen sichern mögliche Mismatches ab, ohne selbst zu wechseln.</li>
+  </ol></div></details>
+
+  <h2 id="v-press"><span class="kicker">Druck</span>Press und Trap</h2>
+  <div class="card"><div class="diagram" data-play="trap"></div><p class="muted" style="text-align:center">Trap an der Seitenlinie: Zwei setzen den Ballführer unter Druck, drei sichern die Passwege.</p></div>
+  <details class="acc"><summary>Full-Court Press<small>Druck über das ganze Feld – kostet viel Kraft</small></summary><div class="acc-b">
+    <ol>
+      <li><strong>1 – erster Verteidiger:</strong> Lenkt den Ballführer zur Seitenlinie, vermeidet riskante Steals.</li>
+      <li><strong>2 – erster Passverteidiger:</strong> Nimmt den nächsten Anspieler aus dem Passweg.</li>
+      <li><strong>3 – Mitte:</strong> Kontrolliert den Raum dahinter, reagiert auf lange Pässe.</li>
+      <li><strong>4 – nächster Angreifer:</strong> Verschiebt mit dem Ball, hilft nach der ersten Drucklinie.</li>
+      <li><strong>5 – letzte Absicherung:</strong> Bleibt tief, damit ein langer Pass nicht zum Korbleger führt.</li>
+    </ol>
+    <p>Wird der Druck überwunden, geht das Team geordnet in die Halbfeldverteidigung. In der Jugend nur in kurzen Abschnitten trainieren.</p>
+  </div></details>
+  <details class="acc"><summary>Half-Court Press<small>Druck erst ab einem bestimmten Bereich</small></summary><div class="acc-b">
+    <p>Position 1 lenkt auf eine festgelegte Seite und gibt das Signal, 2 verteidigt den ersten Pass zum Flügel, 3 sichert Mitte und Gegenseite, 4 den Raum zwischen Flügel und Zone, 5 den Korb.</p>
+    <p><strong>Schwäche:</strong> Ein schneller Pass durch die Mitte oder eine saubere Seitenverlagerung.</p>
+  </div></details>
+  <details class="acc"><summary>Trap / Doppeln<small>Zwei am Ball, drei an den Passwegen</small></summary><div class="acc-b">
+    <ol>
+      <li><strong>Erster Verteidiger:</strong> Lenkt in den vereinbarten Bereich, verhindert das Zurückdribbeln.</li>
+      <li><strong>Zweiter:</strong> Kommt aus der Help-Position und schließt den Weg nach vorne.</li>
+      <li><strong>Dritter:</strong> Sichert den Passweg in die Mitte.</li>
+      <li><strong>Vierter:</strong> Sichert Gegenseite und Skip-Pässe.</li>
+      <li><strong>Fünfter:</strong> Bleibt am Korb und bereitet den Rebound vor.</li>
+    </ol>
+    <p><strong>Doppeln, wenn</strong> der Ballführer an Seitenlinie oder Ecke festsitzt oder mit dem Rücken zum Feld steht. <strong>Nicht doppeln,</strong> wenn er in der Mitte viel Platz hat oder der Korb nicht gesichert ist.</p>
+  </div></details>
+
+  <h2 id="v-einzel"><span class="kicker">Technik</span>Einzelaktionen und Varianten</h2>
+  <details class="acc"><summary>Closeout – den Wurf verhindern</summary><div class="acc-b">
+    <ol>
+      <li><strong>Sprint</strong> zum Passempfänger.</li>
+      <li><strong>Abbremsen</strong> mit kurzen, kontrollierten Schritten.</li>
+      <li><strong>Hand hoch</strong> – Sicht und Wurf stören, ohne zu berühren.</li>
+      <li><strong>Balance halten</strong>, bereit für einen Drive.</li>
+      <li><strong>Ausboxen</strong> – erst mit dem Rebound ist der Closeout vorbei.</li>
+    </ol>
+    <p><strong>Häufiger Fehler:</strong> Zu früh springen. Gute Schützen täuschen an und ziehen vorbei.</p>
+  </div></details>
+  <details class="acc"><summary>Deny Defense – den Pass verhindern</summary><div class="acc-b">
+    <p>Der Verteidiger steht zwischen Ball und Gegner, eine Hand im Passweg, und dreht sich bei einem Backdoor-Cut sofort um. Sinnvoll gegen starke Schützen oder einen dominanten Spielmacher.</p>
+    <p><strong>Schwäche:</strong> Zu aggressiv gespielt öffnet sie Backdoor-Cuts.</p>
+  </div></details>
+  <details class="acc"><summary>Transition Defense – nach Ballverlust zurück</summary><div class="acc-b">
+    <p>Drei Prioritäten bei jedem Rücklauf: <strong>1.</strong> Korb schützen, <strong>2.</strong> Ballführer verlangsamen, <strong>3.</strong> freie Schützen und große Angreifer zuordnen.</p>
+    <p><strong>Trainerregel:</strong> Nach einem Ballverlust nicht reklamieren, sondern sofort zurücksprinten.</p>
+  </div></details>
+  <details class="acc"><summary>Box-and-One</summary><div class="acc-b">
+    <p>Einer bleibt am gefährlichsten Scorer, vier spielen Zone. <strong>Vorteil:</strong> Der Scorer bekommt weniger einfache Abschlüsse. <strong>Nachteil:</strong> Die anderen Angreifer erhalten mehr Raum.</p>
+  </div></details>
+  <details class="acc"><summary>Pack-Line</summary><div class="acc-b">
+    <p>Verteidiger ohne Ball stehen näher an der Zone und helfen bei Drives, der Ballverteidiger lenkt nach außen. Gut für Jugendteams, die als Einheit verteidigen lernen. <strong>Schwäche:</strong> Stehen alle zu tief, bekommen Schützen freie Würfe – Closeouts regelmäßig trainieren.</p>
+  </div></details>
+
+  <h2 id="v-wahl"><span class="kicker">Entscheidungshilfe</span>Welche Defense passt?</h2>
+  <div class="card"><dl class="rules">
+    <div class="rule"><dt>Jugendmannschaft, Grundlagen</dt><dd><em>Mann-Mann</em><span>Verantwortung und Hilfe lernen</span></dd></div>
+    <div class="rule"><dt>Gegner kommt ständig in die Zone</dt><dd><em>Zone 2–3 oder Pack-Line</em><span>Korb und Mitte schützen</span></dd></div>
+    <div class="rule"><dt>Starke Distanzschützen</dt><dd><em>Zone 3–2 oder aggressive Mann-Mann</em><span>Außenwürfe erschweren</span></dd></div>
+    <div class="rule"><dt>Ein dominanter Scorer</dt><dd><em>Box-and-One oder gezielte Mann-Mann</em><span>Seine Abschlüsse erschweren</span></dd></div>
+    <div class="rule"><dt>Viele Pick and Rolls</dt><dd><em>Drop, Hedge oder Switch</em><span>Ballführer und Blocksteller kontrollieren</span></dd></div>
+    <div class="rule"><dt>Gegner hat Probleme im Aufbau</dt><dd><em>Full-Court Press oder Trap</em><span>Zeit nehmen, Ballverluste erzwingen</span></dd></div>
+    <div class="rule"><dt>Schnelle Gegenangriffe</dt><dd><em>Transition Defense</em><span>Einfache Korbleger verhindern</span></dd></div>
+  </dl></div>
+  <p class="source">Quelle: eigene Ausarbeitung.</p>
+</section>
+
+<!-- ================= ÜBUNGEN ================= -->
+<section id="seite-uebungen" data-title="Übungen">
+  <h1>Übungen</h1>
+  <p class="lead">Zehn Minuten am Tag bringen dich nach ein paar Wochen spürbar weiter. Dranbleiben schlägt lange Einheiten am Wochenende.</p>
+  <div class="note">🔥 <strong>Immer zuerst 10–15 Minuten aufwärmen.</strong> Technik geht vor Tempo.</div>
+
+  <h2><span class="kicker">Am Ball</span>Dribbling und Wurf</h2>
+  <div class="grid">
+    <div class="card ex"><span class="tag">Dribbling</span><h3>Stationäres Prellen</h3><span class="dose">je 30 Sekunden</span><p>Hoch und niedrig, rechte und linke Hand.</p></div>
+    <div class="card ex"><span class="tag">Dribbling</span><h3>Crossover</h3><span class="dose">erst im Stand, dann in Bewegung</span><p>Ball vor dem Körper schnell von einer Hand in die andere führen.</p></div>
+    <div class="card ex"><span class="tag">Wurf</span><h3>Einhandwurf aus der Nähe</h3><span class="dose">Technik vor Distanz</span><p>Ellbogen unter dem Ball, Arm gerade nach oben strecken, Handgelenk abklappen.</p></div>
+    <div class="card ex"><span class="tag">Wurf</span><h3>Wurfserie</h3><span class="dose">10 Würfe × 5 Positionen</span><p>Zähle deine Treffer und vergleiche von Woche zu Woche.</p></div>
+  </div>
+
+  <h2><span class="kicker">Athletik</span>Stabilität, Kraft und Sprungkraft</h2>
+  <div class="grid">
+    <div class="card ex"><span class="tag">Stabilität</span><h3>Unterarmstütz (Plank)</h3><span class="dose">3 × 20–40 Sekunden</span><p>Körper bildet eine Linie, Bauch fest.</p></div>
+    <div class="card ex"><span class="tag">Stabilität</span><h3>Einbeinstand</h3><span class="dose">30 Sekunden pro Seite</span><p>Auf weicher Unterlage für mehr Gleichgewichtsarbeit.</p></div>
+    <div class="card ex"><span class="tag">Kraft</span><h3>Kniebeugen</h3><span class="dose">3 × 10–12 Wiederholungen</span><p>Saubere Ausführung, Knie zeigen über die Zehen.</p></div>
+    <div class="card ex"><span class="tag">Kraft</span><h3>Ausfallschritte</h3><span class="dose">3 × 8–10 pro Bein</span><p>Oberkörper aufrecht, hinteres Knie Richtung Boden.</p></div>
+    <div class="card ex"><span class="tag">Sprungkraft</span><h3>Box Jumps / Hocksprünge</h3><span class="dose">3 × 6–8 Sprünge</span><p>Mit ausreichend Pause zwischen den Serien.</p></div>
+    <div class="card ex"><span class="tag">Sprungkraft</span><h3>Sprünge aus dem Stand</h3><span class="dose">maximale Höhe</span><p>Weich landen und die Knie beugen.</p></div>
+  </div>
+  <div class="note blue">Bei Vorerkrankungen, Verletzungen oder Unsicherheit vorher mit einem Arzt oder Physiotherapeuten sprechen.</div>
+</section>
+
+<!-- ================= COACHING ================= -->
+<section id="seite-coaching" data-title="Coaching">
+  <h1>Coaching</h1>
+  <p class="lead">Gute Trainer lehren nicht nur Übungen, sie bringen Menschen voran. Didaktik gibt dir das Handwerkszeug – dein Charakter gibt ihm seine Wirkung.</p>
+  <div class="toc"><button data-scroll="c-didaktik">Didaktik</button><button data-scroll="c-fuehrung">Charakter & Führung</button><button data-scroll="c-selbst">An dir arbeiten</button><button data-scroll="c-praxis">Praxisfälle</button></div>
+
+  <h2 id="c-didaktik"><span class="kicker">Teil 1</span>Didaktik: wie Lernen funktioniert</h2>
+  <details class="acc" open><summary>🎯 Ziele vor dem Training festlegen</summary><div class="acc-b">
+    <p>Jede Einheit braucht ein konkretes, überprüfbares Ziel. „Wir verbessern unser Passspiel“ ist zu allgemein. „Jeder schafft fünf Pässe hintereinander ohne Fehler“ ist messbar.</p>
+    <ul><li><strong>Konkret:</strong> Was genau soll besser werden?</li><li><strong>Messbar:</strong> Woran erkennst du den Fortschritt?</li><li><strong>Realistisch:</strong> Ist es in dieser Zeit erreichbar?</li><li><strong>Geteilt:</strong> Wer das Ziel kennt, arbeitet bewusster daran.</li></ul>
+  </div></details>
+  <details class="acc"><summary>🧩 Vom Ganzen zum Teil und zurück</summary><div class="acc-b"><ol>
+    <li><strong>Ganzheitlich zeigen:</strong> Einmal komplett vormachen, damit klar ist, wozu.</li>
+    <li><strong>Zerlegen:</strong> Teile wie Block, Rollen, Abschluss einzeln üben.</li>
+    <li><strong>Zusammensetzen:</strong> Die Teile zurück ins Ganze bringen.</li>
+    <li><strong>Unter Druck setzen:</strong> Gegner, Zeit oder Lärm zeigen, ob es im Spiel hält.</li>
+  </ol></div></details>
+  <details class="acc"><summary>🔄 Die Lernschleife: zeigen, erklären, üben, rückmelden</summary><div class="acc-b"><ul>
+    <li><strong>Zeigen:</strong> Kurz vormachen oder Video – statt langer Erklärung.</li>
+    <li><strong>Erklären:</strong> Ein bis zwei Kernpunkte. Mehr als drei vergisst man in der Hektik.</li>
+    <li><strong>Üben:</strong> Achte auf die Zahl der Wiederholungen, nicht nur auf die Zeit.</li>
+    <li><strong>Rückmelden:</strong> Gezieltes Feedback vor der nächsten Wiederholung.</li>
+  </ul></div></details>
+  <details class="acc"><summary>📈 Lernphasen erkennen</summary><div class="acc-b"><ul>
+    <li><strong>Anfangsphase:</strong> Versteht die Aufgabe, macht noch viele Fehler → klare Anweisungen, vormachen.</li>
+    <li><strong>Festigung:</strong> Klappt meist, aber nur mit Konzentration → wechselnde Bedingungen.</li>
+    <li><strong>Automatisierung:</strong> Läuft fast von selbst → Entscheidungen, Timing, Spielanwendung.</li>
+  </ul><p class="muted">Anfänger brauchen Schritt-für-Schritt-Anweisungen, Fortgeschrittene eher Fragen wie „Was siehst du gerade?“.</p></div></details>
+  <details class="acc"><summary>💬 Wirksames Feedback geben</summary><div class="acc-b"><ul>
+    <li><strong>Konkret loben:</strong> „Dein Blick nach links hat die Lücke gezeigt“ wirkt stärker als „Gut gemacht“.</li>
+    <li><strong>Nur eine Korrektur:</strong> Wer zehn Fehler hört, behält keinen.</li>
+    <li><strong>Lösung anbieten:</strong> Sag, was stattdessen zu tun ist.</li>
+    <li><strong>Mitdenken anregen:</strong> „Wann solltest du den Pass spielen?“</li>
+  </ul></div></details>
+  <details class="acc"><summary>🧪 Fehler als Lernchance und Differenzieren</summary><div class="acc-b">
+    <p>Wer Angst vor Fehlern hat, probiert nichts Neues. Unterscheide Fehler aus <strong>Mut</strong> (Teil des Lernens) von Fehlern aus <strong>Nachlässigkeit</strong> (brauchen klare Ansprache).</p>
+    <p>Nicht alle lernen gleich: Passe Aufgaben an – mehr Zeit oder einfachere Varianten für die einen, schwierigere Bedingungen für die Stärkeren.</p>
+  </div></details>
+  <details class="acc"><summary>🗓️ Aufbau einer Trainingseinheit<small>ca. 60–85 Minuten</small></summary><div class="acc-b"><ol>
+    <li><strong>Begrüßung und Ziel</strong> (5 min)</li>
+    <li><strong>Aufwärmen</strong> (10–15 min) mit Bezug zum Thema</li>
+    <li><strong>Hauptteil</strong> (30–45 min): Kernübung in Lernschleifen</li>
+    <li><strong>Spielform</strong> (10–15 min) unter Wettkampfbedingungen</li>
+    <li><strong>Abschluss</strong> (5 min): „Was hast du heute gelernt?“</li>
+  </ol></div></details>
+
+  <h2 id="c-fuehrung"><span class="kicker">Teil 2</span>Charakter und Führung</h2>
+  <p>Wenn Spieler dir nicht vertrauen, lernen sie nur halbherzig. Vertrauen entsteht durch dein Verhalten über lange Zeit – und Charakter lässt sich bewusst entwickeln.</p>
+  <div class="grid">
+    <div class="card"><h3>🤝 Integrität</h3><p class="muted">Versprechen halten, niemanden heimlich bevorzugen, zu Entscheidungen stehen.</p></div>
+    <div class="card"><h3>❤️ Empathie</h3><p class="muted">Erkennen, wie es einem Spieler geht – auch wenn er es nicht sagt.</p></div>
+    <div class="card"><h3>⏳ Geduld</h3><p class="muted">Zeit für Fehler geben und am Ziel festhalten, auch wenn es langsam geht.</p></div>
+    <div class="card"><h3>⚖️ Konsequenz</h3><p class="muted">Regeln gelten für alle gleich – heute und morgen.</p></div>
+    <div class="card"><h3>🙇 Demut</h3><p class="muted">„Ich habe mich geirrt“ sagen können. Das stärkt die Glaubwürdigkeit.</p></div>
+    <div class="card"><h3>🧘 Selbstbeherrschung</h3><p class="muted">Unter Druck ruhig bleiben. Wer schreit, verliert die Aufmerksamkeit.</p></div>
+  </div>
+  <details class="acc"><summary>Führung im Alltag</summary><div class="acc-b"><ul>
+    <li><strong>Vorbild sein:</strong> Pünktlichkeit und Respekt vor Schiedsrichtern und Gegnern wirken stärker als jede Ansprache.</li>
+    <li><strong>Vertrauen aufbauen:</strong> Erst zuhören, dann urteilen.</li>
+    <li><strong>Rollen klären:</strong> Jeder weiß, was seine Aufgabe ist und warum.</li>
+    <li><strong>Fair verteilen:</strong> Spielzeit nach nachvollziehbaren Kriterien vergeben und erklären.</li>
+    <li><strong>Mit Niederlagen umgehen:</strong> Sachlich analysieren, keine Schuldigen suchen.</li>
+  </ul></div></details>
+  <details class="acc"><summary>Konflikte und Gespräche mit Eltern</summary><div class="acc-b">
+    <p><strong>Konflikte</strong> früh und unter vier Augen ansprechen, beide Seiten hören, das Verhalten benennen statt die Person („Du hast nicht mehr zugespielt“ statt „Du bist egoistisch“) und gemeinsam einen Weg vereinbaren.</p>
+    <p><strong>Eltern:</strong> Lege früh fest, wie und wann du ansprechbar bist und welche Themen nicht an den Spielfeldrand gehören. Kritik in einem ruhigen Gespräch annehmen, nicht während des Spiels.</p>
+  </div></details>
+
+  <h2 id="c-selbst"><span class="kicker">Teil 3</span>An dir selbst arbeiten</h2>
+  <div class="card">
+    <p>Gute Trainer werden nicht fertig geboren. Sie entwickeln sich durch Reflexion, Feedback und die Bereitschaft, eigene Muster zu hinterfragen.</p>
+    <ol>
+      <li><strong>Lernjournal:</strong> Nach jeder Einheit drei Zeilen – Was lief gut? Was war schwierig? Was ändere ich?</li>
+      <li><strong>Feedback einholen:</strong> Spieler anonym befragen, Co-Trainer und Kollegen fragen.</li>
+      <li><strong>Selbst filmen:</strong> Eine Einheit aufnehmen und in Ruhe ansehen.</li>
+      <li><strong>Mentor suchen:</strong> Ein erfahrener Trainer mit offener Rückmeldung.</li>
+      <li><strong>Fortbilden:</strong> Lehrgänge beim DBB oder deinem Landesverband – Termine dort prüfen.</li>
+    </ol>
+  </div>
+  <details class="acc"><summary>Reflexionsfragen für jeden Trainer</summary><div class="acc-b"><ul>
+    <li>Welche Situation hat mich zuletzt geärgert – und warum?</li>
+    <li>Wann habe ich einem Spieler etwas zugetraut, das er vorher nicht geschafft hat?</li>
+    <li>Welche Entscheidung würde ich heute anders treffen?</li>
+    <li>Wie sollen sich meine Spieler nach einer Saison an mich erinnern?</li>
+  </ul></div></details>
+
+  <h2 id="c-praxis"><span class="kicker">Teil 4</span>Situationen aus der Praxis</h2>
+  <div class="grid">
+    <div class="card"><h3>Ein Spieler verliert die Motivation</h3><p class="muted">Einzelgespräch ohne Druck, nachfragen, Aufgaben anpassen, damit Erfolgserlebnisse entstehen. Motivation wächst durch Kompetenz.</p></div>
+    <div class="card"><h3>Zwei Spieler streiten sich</h3><p class="muted">Erst getrennt, dann gemeinsam sprechen. Erwartetes Verhalten klar machen und die Entwicklung beobachten.</p></div>
+    <div class="card"><h3>Niederlage nach schwachem Spiel</h3><p class="muted">Emotionen abklingen lassen, zwei bis drei konkrete Punkte nennen, mit etwas Positivem enden.</p></div>
+    <div class="card"><h3>Ein Elternteil kritisiert dich</h3><p class="muted">Zuhören, für das Engagement danken, Entscheidung mit Ziel und Begründung erklären, sachlich bleiben.</p></div>
+  </div>
+  <p class="source">Quelle: eigene Ausarbeitung.</p>
+</section>
+
+<!-- ================= GLOSSAR ================= -->
+<section id="seite-glossar" data-title="Glossar">
+  <h1>Glossar</h1>
+  <p class="lead">Die wichtigsten Begriffe rund um Basketball – durchsuchbar und nach Themen sortiert.</p>
+  <div class="gl-tools">
+    <label class="sr-only" for="gsearch">Begriff suchen</label>
+    <input id="gsearch" class="search" type="search" placeholder="Begriff suchen, z. B. Dreier" autocomplete="off">
+    <div class="chips" id="gchips"></div>
+  </div>
+  <p class="gl-count" id="gcount" aria-live="polite"></p>
+  <p id="gempty" class="note" hidden>Kein Begriff gefunden. Versuche ein anderes Stichwort.</p>
+  <div class="gl-group" id="g0" data-name="Spielablauf und Feld"><h2>Spielablauf und Feld</h2><div class="gl-list">
+    <div class="entry"><b>Ausball</b><span>Der Ball hat die Begrenzung berührt, das andere Team erhält den Einwurf.</span></div>
+    <div class="entry"><b>Auszeit</b><span>Kurze Spielunterbrechung, die ein Trainer für Absprachen nehmen kann.</span></div>
+    <div class="entry"><b>Dreierlinie</b><span>Die Linie um den Korb herum. Würfe dahinter zählen drei Punkte.</span></div>
+    <div class="entry"><b>Einwurf</b><span>Der Ball kommt nach einer Unterbrechung von außerhalb des Feldes ins Spiel.</span></div>
+    <div class="entry"><b>Freiwurflinie</b><span>Die Linie, von der aus Freiwürfe ohne Bedrängnis ausgeführt werden.</span></div>
+    <div class="entry"><b>Grundlinie</b><span>Die hintere Linie hinter dem Korb.</span></div>
+    <div class="entry"><b>Mittellinie</b><span>Die Linie in der Mitte, die das Feld in Vorfeld und Rückfeld teilt.</span></div>
+    <div class="entry"><b>Rückfeld (Backcourt)</b><span>Die Hälfte mit dem eigenen Korb. Der Ball darf nicht zurück in das Rückfeld.</span></div>
+    <div class="entry"><b>Shot Clock (24-Sekunden-Uhr)</b><span>Das angreifende Team muss innerhalb von 24 Sekunden einen Wurf abgeben.</span></div>
+    <div class="entry"><b>Spielzeituhr</b><span>Die Uhr, die die verbleibende Spielzeit anzeigt und bei Unterbrechungen stoppt.</span></div>
+    <div class="entry"><b>Sprungball</b><span>Zu Spielbeginn springen zwei Spieler um den Ball, der zu einem Team getippt wird.</span></div>
+    <div class="entry"><b>Verlängerung</b><span>Zusätzliche Spielzeit von 5 Minuten, wenn es nach Ablauf der Zeit unentschieden steht.</span></div>
+    <div class="entry"><b>Viertel</b><span>Ein Spiel besteht nach FIBA-Regeln aus vier Vierteln à 10 Minuten.</span></div>
+    <div class="entry"><b>Vorfeld (Frontcourt)</b><span>Die Hälfte mit dem gegnerischen Korb.</span></div>
+    <div class="entry"><b>Zone (Korbraum)</b><span>Der Bereich unter dem Korb, der durch die Freiwurflinie begrenzt ist.</span></div>
+  </div></div>
+  <div class="gl-group" id="g1" data-name="Würfe und Punkte"><h2>Würfe und Punkte</h2><div class="gl-list">
+    <div class="entry"><b>Airball</b><span>Ein Wurf, der den Ring komplett verfehlt.</span></div>
+    <div class="entry"><b>Alley-oop</b><span>Ein Pass in die Luft, den der Mitspieler direkt im Sprung verwertet.</span></div>
+    <div class="entry"><b>Bankwurf</b><span>Der Ball prallt vom Brett in den Korb.</span></div>
+    <div class="entry"><b>Brick</b><span>Umgangssprachlich ein Fehlwurf, der am Ring vorbeigeht.</span></div>
+    <div class="entry"><b>Buzzer Beater</b><span>Ein Wurf, der kurz vor oder beim Ende der Zeit fällt.</span></div>
+    <div class="entry"><b>Dreier</b><span>Ein Korb von hinter der Dreierlinie, zählt 3 Punkte.</span></div>
+    <div class="entry"><b>Dunk</b><span>Der Ball wird von oben direkt in den Korb gedrückt.</span></div>
+    <div class="entry"><b>Eurostep</b><span>Zwei schnelle Schritte an einem Verteidiger vorbei zum Korb.</span></div>
+    <div class="entry"><b>Fadeaway</b><span>Ein Wurf im Sprung, bei dem der Werfer nach hinten wegspringt.</span></div>
+    <div class="entry"><b>Feldwurf</b><span>Jeder Wurf aus dem Spiel, außer Freiwürfen.</span></div>
+    <div class="entry"><b>Floater</b><span>Ein weicher Wurf mit einem hohen Bogen, wenn ein Verteidiger nahe ist.</span></div>
+    <div class="entry"><b>Freiwurf</b><span>Ein ungestörter Wurf von der Freiwurflinie nach einem Foul, zählt 1 Punkt.</span></div>
+    <div class="entry"><b>Hook Shot</b><span>Ein Wurf aus seitlicher Körperstellung mit weit gestrecktem Arm, meist aus dem Post.</span></div>
+    <div class="entry"><b>Korb</b><span>Ein erfolgreicher Wurf, bei dem der Ball von oben durch den Ring fällt.</span></div>
+    <div class="entry"><b>Layup (Korbleger)</b><span>Ein Wurf aus nächster Nähe, meist mit dem Brett.</span></div>
+    <div class="entry"><b>Sprungwurf (Jump Shot)</b><span>Der klassische Wurf aus dem Sprung, meist aus der Distanz.</span></div>
+    <div class="entry"><b>Step-back</b><span>Ein Schritt nach hinten, um Raum für einen Wurf zu schaffen.</span></div>
+    <div class="entry"><b>Swish</b><span>Ein Korb, der das Netz trifft, ohne den Ring zu berühren.</span></div>
+    <div class="entry"><b>Wurffinte (Pump Fake)</b><span>Ein Scheinwurf, um den Verteidiger zum Springen zu bringen.</span></div>
+    <div class="entry"><b>Zweier</b><span>Ein Korb innerhalb der Dreierlinie, zählt 2 Punkte.</span></div>
+  </div></div>
+  <div class="gl-group" id="g2" data-name="Dribbling und Pässe"><h2>Dribbling und Pässe</h2><div class="gl-list">
+    <div class="entry"><b>Assist (Vorlage)</b><span>Der Pass, der direkt zu einem Korb führt.</span></div>
+    <div class="entry"><b>Ballgewinn (Steal)</b><span>Ein Verteidiger fängt den Ball ab oder erobert ihn vom Dribbelnden.</span></div>
+    <div class="entry"><b>Ballverlust (Turnover)</b><span>Das Team verliert den Ball, zum Beispiel durch einen Fehlpass.</span></div>
+    <div class="entry"><b>Behind-the-back</b><span>Der Ball wird hinter dem Rücken von einer Hand in die andere geführt.</span></div>
+    <div class="entry"><b>Bodenpass</b><span>Der Ball prallt einmal auf dem Boden, bevor er den Mitspieler erreicht.</span></div>
+    <div class="entry"><b>Brustpass</b><span>Ein Pass mit beiden Händen vor der Brust.</span></div>
+    <div class="entry"><b>Crossover</b><span>Der Ball wird schnell von einer Hand in die andere geführt, um den Verteidiger zu täuschen.</span></div>
+    <div class="entry"><b>Doppeldribbling</b><span>Ein erneutes Dribbling nach dem Ende des ersten, ein Regelverstoß.</span></div>
+    <div class="entry"><b>Dribbling</b><span>Der Ball wird durch Prellen auf dem Boden weitergeführt.</span></div>
+    <div class="entry"><b>Give and Go</b><span>Pass, danach sofort zum Korb schneiden, um einen Rückpass zu bekommen.</span></div>
+    <div class="entry"><b>Hand-off (Übergabe)</b><span>Der Ball wird im Stand oder in Bewegung direkt an einen Mitspieler übergeben.</span></div>
+    <div class="entry"><b>Lob</b><span>Ein hoher Pass über die Verteidigung.</span></div>
+    <div class="entry"><b>Pass</b><span>Der Ball wird zu einem Mitspieler gespielt.</span></div>
+    <div class="entry"><b>Schrittfehler (Traveling)</b><span>Ein Spieler macht mit dem Ball in der Hand zu viele Schritte.</span></div>
+  </div></div>
+  <div class="gl-group" id="g3" data-name="Verteidigung"><h2>Verteidigung</h2><div class="gl-list">
+    <div class="entry"><b>Blockwurf (Block)</b><span>Ein Verteidiger wehrt einen Wurf ab, während der Ball schon unterwegs ist.</span></div>
+    <div class="entry"><b>Box-out</b><span>Der Verteidiger stellt sich zwischen Gegner und Korb, um den Rebound zu sichern.</span></div>
+    <div class="entry"><b>Closeout</b><span>Ein Verteidiger sprintet zum Schützen, um den Wurf zu erschweren.</span></div>
+    <div class="entry"><b>Deny</b><span>Der Verteidiger erschwert dem Gegner den Ballempfang.</span></div>
+    <div class="entry"><b>Hedge</b><span>Der große Verteidiger tritt kurz zum Ballführer heraus, um dessen Angriff zu verlangsamen.</span></div>
+    <div class="entry"><b>Help Defense</b><span>Ein Verteidiger hilft seinem Mitspieler, wenn ein Angreifer durchbricht.</span></div>
+    <div class="entry"><b>Mann-Mann-Verteidigung (Man-to-Man)</b><span>Jeder Verteidiger deckt zunächst einen bestimmten Gegenspieler.</span></div>
+    <div class="entry"><b>Pressing</b><span>Die Verteidigung setzt den Gegner früh auf dem Feld unter Druck.</span></div>
+    <div class="entry"><b>Rebound</b><span>Ein Ball, der nach einem verfehlten Wurf vom Brett oder Ring zurückprallt. Offensiv bedeutet: eigener Angriff, defensiv: Verteidigung.</span></div>
+    <div class="entry"><b>Switch</b><span>Zwei Verteidiger tauschen ihre Gegenspieler, zum Beispiel bei einem Block.</span></div>
+    <div class="entry"><b>Transition</b><span>Der Übergang von Angriff zu Verteidigung oder umgekehrt.</span></div>
+    <div class="entry"><b>Trap (Doppeln)</b><span>Zwei Verteidiger setzen den Ballführer gemeinsam unter Druck.</span></div>
+    <div class="entry"><b>Zonenverteidigung</b><span>Die Verteidiger decken Räume statt einzelner Gegenspieler.</span></div>
+  </div></div>
+  <div class="gl-group" id="g4" data-name="Angriff und Taktik"><h2>Angriff und Taktik</h2><div class="gl-list">
+    <div class="entry"><b>Backdoor-Cut</b><span>Ein Cut hinter dem Verteidiger, wenn dieser zu stark zum Ball schaut.</span></div>
+    <div class="entry"><b>Cut</b><span>Ein Spieler ohne Ball läuft schnell zum Korb oder in einen freien Raum.</span></div>
+    <div class="entry"><b>Fastbreak (Schneller Gegenangriff)</b><span>Ein schneller Angriff nach einem Ballgewinn oder Rebound.</span></div>
+    <div class="entry"><b>Horns</b><span>Ein Angriff mit zwei Spielern an den hohen Blocks.</span></div>
+    <div class="entry"><b>Isolation (Iso)</b><span>Ein Spieler greift allein gegen seinen Verteidiger an, während die Mitspieler Platz machen.</span></div>
+    <div class="entry"><b>Mismatch</b><span>Ein Angreifer ist einem Verteidiger überlegen, zum Beispiel ein kleiner Spieler gegen einen großen.</span></div>
+    <div class="entry"><b>Motion Offense</b><span>Ein flexibles Angriffssystem mit ständiger Bewegung statt fester Laufwege.</span></div>
+    <div class="entry"><b>Pick and Roll</b><span>Ein Spieler stellt einen Block, der Ballführer nutzt die Lücke und der Blocksteller rollt zum Korb.</span></div>
+    <div class="entry"><b>Post</b><span>Der Bereich seitlich der Zone nahe am Korb.</span></div>
+    <div class="entry"><b>Post-Up</b><span>Ein Spieler arbeitet mit dem Rücken zum Korb gegen seinen Verteidiger.</span></div>
+    <div class="entry"><b>Screen (Block)</b><span>Ein Spieler stellt sich so, dass der Verteidiger seines Mitspielers blockiert wird.</span></div>
+    <div class="entry"><b>Spacing</b><span>Die Verteilung der Spieler auf dem Feld, damit viel Raum entsteht.</span></div>
+    <div class="entry"><b>Starke und schwache Seite</b><span>Die Seite des Balls ist die starke Seite, die gegenüberliegende die schwache.</span></div>
+  </div></div>
+  <div class="gl-group" id="g5" data-name="Fouls und Regelverstöße"><h2>Fouls und Regelverstöße</h2><div class="gl-list">
+    <div class="entry"><b>Bonus</b><span>Der Zustand, in dem jedes weitere Teamfoul Freiwürfe für den Gegner bedeutet.</span></div>
+    <div class="entry"><b>Disqualifizierendes Foul</b><span>Ein sehr schweres Foul, das den Ausschluss des Spielers bedeutet.</span></div>
+    <div class="entry"><b>Foul</b><span>Ein regelwidriger Körperkontakt oder ein regelwidriges Verhalten.</span></div>
+    <div class="entry"><b>Foul-out</b><span>Ein Spieler mit fünf persönlichen Fouls darf nicht mehr weiterspielen.</span></div>
+    <div class="entry"><b>Goaltending</b><span>Ein Verteidiger berührt den Ball, während er auf dem Weg in den Korb oder darin ist.</span></div>
+    <div class="entry"><b>Offensivfoul</b><span>Ein Foul des Angreifers, zum Beispiel ein Stoß gegen den Verteidiger.</span></div>
+    <div class="entry"><b>Persönliches Foul</b><span>Ein regelwidriger Kontakt eines Spielers, der im Spiel gezählt wird.</span></div>
+    <div class="entry"><b>Teamfoul</b><span>Alle Fouls eines Teams in einem Viertel. Ab einer bestimmten Anzahl gibt es Freiwürfe für den Gegner.</span></div>
+    <div class="entry"><b>Technisches Foul</b><span>Sanktion für unsportliches Verhalten ohne Körperkontakt, etwa Diskussionen mit dem Schiedsrichter.</span></div>
+    <div class="entry"><b>Unsportliches Foul</b><span>Ein besonders hartes oder unfaires Foul, das Freiwürfe und Ballbesitz nach sich zieht.</span></div>
+  </div></div>
+  <div class="gl-group" id="g6" data-name="Positionen"><h2>Positionen</h2><div class="gl-list">
+    <div class="entry"><b>Big Man</b><span>Umgangssprachlich für Power Forward und Center.</span></div>
+    <div class="entry"><b>Center (C, Nr. 5)</b><span>Der größte Spieler, der den Korb schützt und Blocks stellt.</span></div>
+    <div class="entry"><b>Flügelspieler (Wing)</b><span>Spieler auf den Außenbahnen des Feldes.</span></div>
+    <div class="entry"><b>Point Guard (PG, Nr. 1)</b><span>Der Spielaufbauer, der den Ball nach vorne bringt und die Angriffe lenkt.</span></div>
+    <div class="entry"><b>Power Forward (PF, Nr. 4)</b><span>Ein kräftiger Spieler, der nahe am Korb arbeitet und Rebounds holt.</span></div>
+    <div class="entry"><b>Shooting Guard (SG, Nr. 2)</b><span>Ein Außenspieler, oft mit guter Wurfquote.</span></div>
+    <div class="entry"><b>Small Forward (SF, Nr. 3)</b><span>Ein vielseitiger Flügelspieler, der werfen, ziehen und verteidigen kann.</span></div>
+  </div></div>
+  <div class="gl-group" id="g7" data-name="Statistik"><h2>Statistik</h2><div class="gl-list">
+    <div class="entry"><b>3P% (Dreierquote)</b><span>Anteil der getroffenen Dreier.</span></div>
+    <div class="entry"><b>AST (Assists)</b><span>Die Vorlagen, die zu einem Korb führen.</span></div>
+    <div class="entry"><b>BLK (Blocks)</b><span>Die abgewehrten Würfe.</span></div>
+    <div class="entry"><b>Double-Double</b><span>Zweistellig bei zwei Statistiken, etwa Punkte und Rebounds.</span></div>
+    <div class="entry"><b>FG% (Feldwurfquote)</b><span>Anteil der getroffenen Feldwürfe.</span></div>
+    <div class="entry"><b>FT% (Freiwurfquote)</b><span>Anteil der getroffenen Freiwürfe.</span></div>
+    <div class="entry"><b>Plus/Minus</b><span>Die Punktdifferenz, während ein Spieler auf dem Feld ist.</span></div>
+    <div class="entry"><b>PTS (Punkte)</b><span>Die Punkte eines Spielers.</span></div>
+    <div class="entry"><b>REB (Rebounds)</b><span>Die gesammelten Rebounds.</span></div>
+    <div class="entry"><b>STL (Steals)</b><span>Die Ballgewinne.</span></div>
+    <div class="entry"><b>TO (Turnovers)</b><span>Die Ballverluste.</span></div>
+    <div class="entry"><b>Triple-Double</b><span>Zweistellig bei drei Statistiken.</span></div>
+  </div></div>
+  <div class="gl-group" id="g8" data-name="Team und Liga"><h2>Team und Liga</h2><div class="gl-list">
+    <div class="entry"><b>Assistenztrainer</b><span>Unterstützt den Trainer, oft im Training oder bei der Analyse.</span></div>
+    <div class="entry"><b>Kader</b><span>Alle Spieler, die für ein Team gemeldet sind.</span></div>
+    <div class="entry"><b>Kampfgericht</b><span>Protokolliert Punkte, Fouls und Auszeiten.</span></div>
+    <div class="entry"><b>Play-in</b><span>Eine Zusatzrunde, in der die letzten Plätze für die Playoffs ausgespielt werden.</span></div>
+    <div class="entry"><b>Playoffs</b><span>Die Finalrunde, in der Serien bis zum Titel gespielt werden.</span></div>
+    <div class="entry"><b>Saison</b><span>Der Zeitraum, in dem die Liga spielt, mit Hin- und Rückrunde.</span></div>
+    <div class="entry"><b>Schiedsrichter (Referee)</b><span>Leitet das Spiel und entscheidet über Fouls und Verstöße.</span></div>
+    <div class="entry"><b>Sixth Man</b><span>Der beste Einwechselspieler, der von der Bank kommt.</span></div>
+    <div class="entry"><b>Starter</b><span>Die fünf Spieler, die zu Beginn des Spiels auf dem Feld stehen.</span></div>
+    <div class="entry"><b>Tabelle</b><span>Die Rangliste der Teams nach Siegen und Niederlagen.</span></div>
+    <div class="entry"><b>Trainer (Coach)</b><span>Leitet das Team, plant Taktiken und wechselt die Spieler.</span></div>
+  </div></div>
+  <p class="source">Quelle: eigene Zusammenstellung. Regelbegriffe orientieren sich an den FIBA-Regeln.</p>
+</section>
+
+<!-- ================= SPIEL ================= -->
+<section id="seite-spiel" data-title="Freiwurf-Spiel">
+  <h1>Freiwurf-Challenge</h1>
+  <p class="lead">Wirf, sobald die Kraftanzeige im grauen Feld steht. Mit jedem Treffer wird das Feld kleiner.</p>
+  <div class="game-box"><canvas id="game" aria-label="Freiwurf-Spiel. Leertaste oder tippen zum Werfen."></canvas></div>
+  <p class="muted" style="text-align:center"><strong>Steuerung:</strong> Leertaste oder aufs Spielfeld tippen · drei Fehlwürfe, dann ist Schluss · der Highscore gilt für diesen Besuch.</p>
+</section>
+
+<!-- ================= RECHTLICHES ================= -->
+<section id="seite-impressum" data-title="Impressum">
+  <h1>Impressum</h1>
+  <div class="card">
+    <p>Angaben gemäß § 5 DDG:</p>
+    <p>[Vor- und Nachname]<br>[Straße und Hausnummer]<br>[PLZ und Ort]<br>Deutschland</p>
+    <p><strong>Kontakt:</strong><br>E-Mail: [E-Mail-Adresse]</p>
+    <p><strong>Verantwortlich für den Inhalt</strong> nach § 18 Abs. 2 MStV: [Vor- und Nachname, Anschrift]</p>
+  </div>
+</section>
+
+<section id="seite-datenschutz" data-title="Datenschutz">
+  <h1>Datenschutzerklärung</h1>
+  <div class="card">
+    <h3>1. Verantwortliche Stelle</h3>
+    <p>Verantwortlich ist die im Impressum genannte Person.</p>
+    <h3>2. Hosting</h3>
+    <p>Diese Website wird über GitHub Pages bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten wie die IP-Adresse. Weitere Informationen findest du in der Datenschutzerklärung von GitHub.</p>
+    <h3>3. Keine Cookies und keine Analyse-Dienste</h3>
+    <p>Diese Website setzt keine Cookies, lädt keine externen Schriften oder Skripte und bindet keine Tracking- oder Analyse-Dienste ein. Das Freiwurf-Spiel läuft vollständig im Browser, dabei werden keine Daten gespeichert.</p>
+    <h3>4. Deine Rechte</h3>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner personenbezogenen Daten. Wende dich dafür an die Kontaktadresse im Impressum.</p>
+    <p class="muted">Stand: Dezember 2026</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <div><b>🏀 Basketball Basics</b><p>Basketball verständlich erklärt – für Einsteiger, Fans, Spieler und Trainer.</p></div>
+    <div><b>Offizielle Quellen</b><p>Inhalte ohne Gewähr. Regeln bitte bei FIBA (fiba.basketball), DBB (dbb.de) und BBL (easycredit-bbl.de) prüfen.</p></div>
+    <div><b>Rechtliches</b><p><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></p></div>
+  </div>
+</footer>
+<button class="totop" id="totop" aria-label="Nach oben">↑</button>
+
+<script>
+(function(){
+  'use strict';
+  var root=document.documentElement, header=document.querySelector('header');
+  var sections=[].slice.call(document.querySelectorAll('main > section'));
+  var navLinks=[].slice.call(document.querySelectorAll('nav.main a'));
+  var ids=sections.map(function(s){return s.id.slice(6);});
+
+  /* Höhe der Kopfzeile für Sticky-Elemente und Sprungziele */
+  function setHH(){root.style.setProperty('--hh',header.offsetHeight+'px');}
+  setHH(); window.addEventListener('resize',setHH);
+
+  /* ---- Navigation über die Adresszeile (#regeln): Zurück-Taste und Links funktionieren ---- */
+  var pendingScroll=null;
+  function show(id){
+    if(ids.indexOf(id)<0) id='start';
+    sections.forEach(function(s){s.classList.toggle('active',s.id==='seite-'+id);});
+    navLinks.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+id;
+      if(on){a.setAttribute('aria-current','page');var n=a.parentNode;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}
+      else a.removeAttribute('aria-current');
+    });
+    var sec=document.getElementById('seite-'+id);
+    document.title=(id==='start'?'Basketball Basics – Regeln, Taktik, Training & Coaching':sec.dataset.title+' · Basketball Basics');
+    if(pendingScroll){var t=document.getElementById(pendingScroll);pendingScroll=null;
+      if(t)requestAnimationFrame(function(){jump(t);});}
+    else toTop();
+    window.dispatchEvent(new Event('resize'));
+  }
+  function toTop(){window.scrollTo({top:0,left:0,behavior:'instant'});}
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  window.addEventListener('load',function(){if(!pendingScroll)toTop();});
+  function route(){show(decodeURIComponent(location.hash.slice(1)));}
+  window.addEventListener('hashchange',route);
+  route();
+
+  function jump(el){
+    var d=el.closest('details'); if(d) d.open=true;
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  /* Sprungmarken innerhalb eines Bereichs und bereichsübergreifend */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-scroll]');
+    if(b){var t=document.getElementById(b.dataset.scroll); if(t) jump(t); return;}
+    var g=e.target.closest('[data-goto]');
+    if(g){var hash=g.getAttribute('href');pendingScroll=g.dataset.goto;
+      if(location.hash===hash){e.preventDefault();show(hash.slice(1));}
+      return;}
+    var p=e.target.closest('[data-showplay]');
+    if(p&&window.zsShowPlay){window.zsShowPlay(p.dataset.showplay);jump(document.getElementById('a-sim'));}
+  });
+
+  /* Nach-oben-Knopf */
+  var top=document.getElementById('totop');
+  window.addEventListener('scroll',function(){top.classList.toggle('show',window.scrollY>900);},{passive:true});
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* ---- Glossar: Suche und Themenfilter ---- */
+  var input=document.getElementById('gsearch'), chips=document.getElementById('gchips');
+  var groups=[].slice.call(document.querySelectorAll('.gl-group')), cat='';
+  var all=document.createElement('button');all.type='button';all.textContent='Alle';all.className='on';all.dataset.cat='';chips.appendChild(all);
+  groups.forEach(function(g){var b=document.createElement('button');b.type='button';b.textContent=g.dataset.name;b.dataset.cat=g.id;chips.appendChild(b);});
+  chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;
+    [].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b);});filter();});
+  function filter(){
+    var q=input.value.trim().toLowerCase(), n=0;
+    groups.forEach(function(g){
+      var vis=0, inCat=!cat||g.id===cat;
+      [].forEach.call(g.querySelectorAll('.entry'),function(e){
+        var ok=inCat&&(!q||e.textContent.toLowerCase().indexOf(q)!==-1);
+        e.hidden=!ok; if(ok)vis++;
+      });
+      g.hidden=!vis; n+=vis;
+    });
+    document.getElementById('gcount').textContent=n+(n===1?' Begriff':' Begriffe');
+    document.getElementById('gempty').hidden=n>0;
+  }
+  input.addEventListener('input',filter); filter();
+})();
+
+/* ---- Freiwurf-Challenge ---- */
+(function(){
+  var cv=document.getElementById('game');
+  var ctx=cv.getContext('2d');
+  var DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=600*DPR; cv.height=240*DPR; ctx.scale(DPR,DPR);
+  var W=600, H=240, GROUND=210, PX=90, RIMX=505, RIMY=110, T=1.2, G=400;
+  var INK='#535353', BG='#f7f7f7';
+  var state='ready', score=0, misses=0, hi=0, meter=50, dir=1, ball=null, msg='', msgT=0, last=0;
+
+  function isActive(){ return document.getElementById('seite-spiel').classList.contains('active'); }
+  function tol(){ return Math.max(4, 10 - score*0.6); }
+  function speed(){ return Math.min(140, 60 + score*7); }
+  function pad(n){ return String(n).padStart(3,'0'); }
+
+  function reset(){ state='playing'; score=0; misses=0; meter=0; dir=1; ball=null; msg=''; msgT=0; }
+
+  function shoot(){
+    if (state !== 'playing') { reset(); return; }
+    if (ball) return;
+    var err = meter - 50;
+    var made = Math.abs(err) <= tol();
+    var landX = made ? RIMX : RIMX + err*5;
+    var y0 = GROUND - 50;
+    var up = (y0 + 0.5*G*T*T - RIMY) / T;
+    ball = {x:PX, y:y0, y0:y0, up:up, vx:(landX-PX)/T, t:0, made:made, resolved:false};
+  }
+
+  function resolve(made){
+    if (made) { score++; if (score > hi) hi = score; msg = 'TREFFER!'; }
+    else {
+      misses++; msg = 'DANEBEN';
+      if (misses >= 3) { state = 'over'; msg = 'GAME OVER'; }
+    }
+    msgT = 0.9;
+  }
+
+  function update(dt){
+    if (state === 'playing') {
+      meter += dir * speed() * dt;
+      if (meter >= 100) { meter = 100; dir = -1; }
+      if (meter <= 0) { meter = 0; dir = 1; }
+    }
+    if (msgT > 0) msgT -= dt;
+    if (ball) {
+      ball.t += dt;
+      if (!ball.resolved && ball.t >= T) { ball.resolved = true; resolve(ball.made); }
+      if (ball.t <= T) {
+        ball.x = PX + ball.vx*ball.t;
+        ball.y = ball.y0 - ball.up*ball.t + 0.5*G*ball.t*ball.t;
+      } else {
+        var d = ball.t - T;
+        ball.x = ball.made ? RIMX : (PX + ball.vx*T) + ball.vx*0.25*d;
+        ball.y = RIMY + 0.5*G*d*d;
+      }
+      if (ball.t > T + 1.2) ball = null;
+    }
+  }
+
+  function overlay(a, b){
+    ctx.fillStyle = BG; ctx.fillRect(110, H/2-50, 380, 84);
+    ctx.fillStyle = INK; ctx.textAlign = 'center';
+    ctx.font = 'bold 22px "Courier New", monospace'; ctx.fillText(a, W/2, H/2-12);
+    ctx.font = 'bold 14px "Courier New", monospace'; ctx.fillText(b, W/2, H/2+18);
+  }
+
+  function draw(){
+    ctx.fillStyle = BG; ctx.fillRect(0,0,W,H);
+    ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.lineCap = 'round';
+
+    /* Boden und Freiwurflinie */
+    ctx.beginPath(); ctx.moveTo(0, GROUND+1); ctx.lineTo(W, GROUND+1); ctx.stroke();
+    ctx.fillRect(PX-35, GROUND+8, 70, 2);
+
+    /* Spieler */
+    var shooting = !!ball;
+    ctx.beginPath(); ctx.arc(PX, GROUND-82, 11, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(PX, GROUND-68); ctx.lineTo(PX, GROUND-34); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(PX, GROUND-34); ctx.lineTo(PX-12, GROUND);
+    ctx.moveTo(PX, GROUND-34); ctx.lineTo(PX+12, GROUND);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(PX, GROUND-60);
+    if (shooting) ctx.lineTo(PX+6, GROUND-100); else ctx.lineTo(PX+14, GROUND-48);
+    ctx.stroke();
+
+    /* Korb */
+    ctx.fillRect(RIMX+20, RIMY-30, 5, 60);
+    ctx.beginPath(); ctx.moveTo(RIMX+22, RIMY+30); ctx.lineTo(RIMX+22, GROUND); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(RIMX-18, RIMY); ctx.lineTo(RIMX+18, RIMY); ctx.stroke();
+    ctx.lineWidth = 1.5; ctx.beginPath();
+    for (var i=-3; i<=3; i++) { ctx.moveTo(RIMX+i*5, RIMY); ctx.lineTo(RIMX+i*3, RIMY+16); }
+    ctx.stroke(); ctx.lineWidth = 3;
+
+    /* Ball */
+    if (ball) {
+      var bx = ball.x, by = Math.min(ball.y, GROUND-8);
+      ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = BG; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(bx-9, by); ctx.lineTo(bx+9, by); ctx.moveTo(bx, by-9); ctx.lineTo(bx, by+9); ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    }
+
+    /* Kraftanzeige */
+    var mx=20, my=18, mw=200, mh=14;
+    ctx.textAlign = 'left'; ctx.font = '12px "Courier New", monospace';
+    ctx.fillText('KRAFT', mx, my-4);
+    ctx.lineWidth = 2; ctx.strokeRect(mx, my, mw, mh);
+    var tw = tol()/100*mw;
+    ctx.fillStyle = '#bdbdbd'; ctx.fillRect(mx + mw*0.5 - tw, my+2, tw*2, mh-4);
+    ctx.fillStyle = INK; ctx.fillRect(mx + meter/100*mw - 2, my-4, 4, mh+8);
+    ctx.lineWidth = 3;
+
+    /* Punkte und Fehlwürfe */
+    ctx.textAlign = 'right'; ctx.font = 'bold 16px "Courier New", monospace';
+    ctx.fillText(pad(score) + '   HI ' + pad(hi), W-20, 28);
+    ctx.textAlign = 'left';
+    var dots = ''; for (var k=0; k<3; k++) dots += (k < misses ? '✕ ' : '○ ');
+    ctx.fillText(dots, mx, 56);
+
+    /* Rückmeldung */
+    if (msgT > 0 && msg) { ctx.textAlign = 'center'; ctx.font = 'bold 26px "Courier New", monospace'; ctx.fillText(msg, W/2, 90); }
+
+    /* Startbildschirm und Game Over */
+    if (state === 'ready') overlay('LEERTASTE ODER TIPPEN', 'ZUM STARTEN');
+    if (state === 'over') overlay('GAME OVER', 'LEERTASTE FÜR NEUSTART');
+  }
+
+  document.addEventListener('keydown', function(e){
+    if ((e.code === 'Space' || e.key === ' ') && isActive()) { e.preventDefault(); shoot(); }
+  });
+  cv.addEventListener('pointerdown', function(){ shoot(); });
+
+  function loop(ts){
+    var dt = last ? Math.min(0.05, (ts-last)/1000) : 0;
+    last = ts;
+    if (isActive()) { update(dt); draw(); }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+(function(){
+  var INK='#535353', RED='#e53935', BLUE='#1e6fd9', DUR=1100;
+  function court(){
+    var s='<rect x="0" y="0" width="500" height="470" fill="#f7f7f7" stroke="'+INK+'" stroke-width="3"/>';
+    s+='<rect x="170" y="0" width="160" height="190" fill="none" stroke="'+INK+'" stroke-width="2"/>';
+    s+='<circle cx="250" cy="190" r="60" fill="none" stroke="'+INK+'" stroke-width="2" stroke-dasharray="6 6"/>';
+    var pts='M30 0 L30 45 ';
+    for(var i=0;i<=40;i++){ var a=Math.PI-(Math.PI*i/40); pts+='L'+(250+220*Math.cos(a)).toFixed(1)+' '+(45+220*Math.sin(a)).toFixed(1)+' '; }
+    s+='<path d="'+pts+'L470 0" fill="none" stroke="'+INK+'" stroke-width="2"/>';
+    s+='<line x1="220" y1="30" x2="280" y2="30" stroke="'+INK+'" stroke-width="4"/>';
+    s+='<circle cx="250" cy="45" r="9" fill="none" stroke="'+INK+'" stroke-width="3"/>';
+    return s;
+  }
+  var ANIM = {
+    mann:{holder:1, off:[[1,250,330],[2,410,260],[3,90,260],[4,170,190],[5,330,190]], def:[[265,310],[385,265],[115,265],[185,205],[315,205]],
+      steps:[[['p',1,2],['m','x0',300,315],['m','x1',380,255]],[['p',2,3],['m','x1',335,250],['m','x2',120,255]],[['m',3,140,230],['m','x2',160,240]]]},
+    trap:{holder:1, off:[[1,30,250],[2,290,330],[3,420,220],[4,360,120],[5,110,130]], def:[[45,225],[45,275],[240,290],[330,250],[230,150]],
+      steps:[[['p',1,2],['m','x0',70,215],['m','x1',80,285],['m','x2',250,300]],[['p',2,3],['m','x3',380,230],['m','x2',330,290]],[['m',3,440,160],['m','x3',410,190]]]},
+  };
+
+  function setPos(el,n,x,y){
+    var c=el.querySelector('[data-p="'+n+'"]'), t=el.querySelector('[data-t="'+n+'"]');
+    c.setAttribute('cx',x); c.setAttribute('cy',y);
+    t.setAttribute('x',x); t.setAttribute('y',y+6);
+  }
+  function setBall(el,x,y){ var b=el.querySelector('[data-ball]'); b.setAttribute('cx',x); b.setAttribute('cy',y); }
+  function ballHold(el){ var h=el._pos[el._holder]; setBall(el,h[0]+14,h[1]-14); }
+  function setHint(el,txt){ el.querySelector('[data-hint]').textContent=txt; }
+
+  function build(el,cfg){
+    var s='<svg viewBox="0 0 500 470" width="100%" style="max-width:420px;display:block;margin:10px auto;cursor:pointer">'+court();
+    (cfg.def||[]).forEach(function(d,i){
+      s+='<circle data-p="x'+i+'" cx="'+d[0]+'" cy="'+d[1]+'" r="16" fill="#ffffff" stroke="'+BLUE+'" stroke-width="3"/>';
+      s+='<text data-t="x'+i+'" x="'+d[0]+'" y="'+(d[1]+6)+'" text-anchor="middle" font-size="16" font-weight="bold" fill="'+BLUE+'">'+(d[2]||'X')+'</text>';
+    });
+    cfg.off.forEach(function(p){
+      s+='<circle data-p="'+p[0]+'" cx="'+p[1]+'" cy="'+p[2]+'" r="16" fill="'+RED+'"/>';
+      s+='<text data-t="'+p[0]+'" x="'+p[1]+'" y="'+(p[2]+6)+'" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">'+p[0]+'</text>';
+    });
+    s+='<circle data-ball="1" cx="0" cy="0" r="8" fill="#ff8c1a" stroke="#fff" stroke-width="2"/>';
+    s+='<text data-hint="1" x="250" y="462" text-anchor="middle" font-size="15" font-weight="bold" fill="'+INK+'">Leertaste oder tippen zum Starten</text>';
+    s+='</svg><p class="muted" style="text-align:center;font-size:.85rem">Simulation: Leertaste oder auf die Grafik tippen. Rot = Angreifer, blau = Verteidiger, orange Ball = Pass.</p>';
+    el.innerHTML=s;
+    el._cfg=cfg; el._pos={};
+    cfg.off.forEach(function(p){ el._pos[p[0]]=[p[1],p[2]]; setPos(el,p[0],p[1],p[2]); });
+    (cfg.def||[]).forEach(function(d,i){ el._pos['x'+i]=[d[0],d[1]]; });
+    el._holder=cfg.holder; el._run=false; el._done=false; el._step=0;
+    ballHold(el);
+  }
+
+  function nextStep(el){
+    var steps=el._cfg.steps;
+    if(el._step>=steps.length){
+      el._run=false; el._done=true; ballHold(el); setHint(el,'Nochmal: Leertaste oder tippen');
+      return;
+    }
+    var st=steps[el._step], start={}, end={}, pass=null;
+    Object.keys(el._pos).forEach(function(n){ start[n]=el._pos[n].slice(); });
+    st.forEach(function(op){ if(op[0]==='m') end[op[1]]=[op[2],op[3]]; else pass=op; });
+    var t0=null;
+    function frame(ts){
+      if(t0===null) t0=ts;
+      var f=Math.min(1,(ts-t0)/DUR), e=f*f*(3-2*f);
+      function ip(n){ var a=start[n], b=end[n]||a; return [a[0]+(b[0]-a[0])*e, a[1]+(b[1]-a[1])*e]; }
+      Object.keys(start).forEach(function(n){ var p=ip(n); setPos(el,n,p[0],p[1]); });
+      if(pass){
+        var from=ip(pass[1]), to=ip(pass[2]);
+        setBall(el, from[0]+(to[0]-from[0])*e+14, from[1]+(to[1]-from[1])*e-14);
+      } else {
+        var h=ip(el._holder); setBall(el,h[0]+14,h[1]-14);
+      }
+      if(f<1){ requestAnimationFrame(frame); return; }
+      Object.keys(end).forEach(function(n){ el._pos[n]=end[n].slice(); });
+      if(pass) el._holder=pass[2];
+      ballHold(el);
+      el._step++;
+      setTimeout(function(){ nextStep(el); }, 250);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function start(el){
+    if(el._run) return;
+    if(el._done) build(el, el._cfg);
+    el._run=true; setHint(el,'');
+    nextStep(el);
+  }
+
+  var visible=new Set(), nodes=[];
+  document.querySelectorAll('.diagram[data-play]').forEach(function(el){
+    var key=el.getAttribute('data-play');
+    if(!ANIM[key]) return;
+    build(el, ANIM[key]);
+    el.addEventListener('click', function(){ start(el); });
+    nodes.push(el);
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting) visible.add(en.target); else visible.delete(en.target); });
+  },{threshold:0.6});
+  nodes.forEach(function(el){ io.observe(el); });
+
+  document.addEventListener('keydown', function(e){
+    if(!(e.code==='Space' || e.key===' ')) return;
+    if(document.getElementById('seite-spiel').classList.contains('active')) return;
+    var target=null;
+    visible.forEach(function(el){ if(!target) target=el; });
+    if(target){ e.preventDefault(); start(target); }
+  });
+})();
+</script>
+<script>
+/* ===== 3–2-Zone: Simulationen (Verteidigung und Angriff) ===== */
+(function(){
+  'use strict';
+  var W=15,H=14,BX=7.5,BY=12.425,TY=BY-Math.sqrt(6.75*6.75-6.6*6.6);
+  var INK='#535353',COURT='#f7f7f7',PAINT='#ebebeb',DEF='#1e6fd9',ATT='#e53935',BALL='#f59e0b',OK='#15803d',FREE=2;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cl(v,a,b){return Math.max(a,Math.min(b,v));}
+  function $(id){return document.getElementById(id);}
+  function each(l,f){Array.prototype.forEach.call(l,f);}
+
+  /* Zonenmodell. Index 0..4 = Position 1..5:
+     0 vorne Mitte, 1 vorne rechts, 2 vorne links, 3 hinten links, 4 hinten rechts */
+  function zone(bx,by){
+    var dx=bx-BX,ax=Math.abs(dx),sg=dx<0?-1:1;
+    var nT=sg>0?1:2,fT=sg>0?2:1,nB=sg>0?4:3,fB=sg>0?3:4;
+    function tw(d){var vx=BX-bx,vy=BY-by,l=Math.hypot(vx,vy)||1;return[bx+vx/l*d,by+vy/l*d];}
+    function n(i){return 'Position '+(i+1);}
+    var P=[],press,title,text;
+    if(by>=6.5&&ax<3){
+      var C=[[7.5,8.8],[10,9.4],[5,9.4],[5.7,11.6],[9.3,11.6]];
+      C.forEach(function(p,i){P[i]=[p[0]+dx*.3,p[1]];});
+      press=by<9.5?0:nB;P[press]=tw(1.25);
+      title=by<9.5?'Ball am High Post':'Ball im Low Post';
+      text=n(press)+' stellt sich zwischen Ball und Korb, die übrigen ziehen sich zusammen. Die Zone ist jetzt eng, dafür werden Spieler außen frei. Achte darauf, wer jetzt offen steht.';
+    }else if(by>=9.8&&ax>=3){
+      P[nB]=tw(1.6);P[nT]=[BX+sg*3.6,9.4];P[0]=[BX+sg*1.2,9.3];P[fT]=[BX-sg*2.2,9.4];P[fB]=[BX-sg*.9,11.4];press=nB;
+      title='Ball in der Ecke';
+      text=n(nB)+' (hinten, Ballseite) geht zum Ball und drängt ihn zur Grundlinie. '+n(nT)+' fällt zurück und deckt Flügel und Block. Position 1 sichert die Mitte, die ballferne Seite schiebt zum Korb.';
+    }else if(ax>=3){
+      P[nT]=tw(1.7);P[0]=[BX+sg*1.5,8];P[fT]=[BX-sg*2.4,8.6];P[nB]=[BX+sg*2.9,10.9];P[fB]=[BX-sg*1.6,11.2];press=nT;
+      title='Ball am Flügel';
+      text=n(nT)+' geht zum Ball. Position 1 rutscht zur Ballseite und schließt den Pass zum High Post. '+n(nB)+' sichert Block und Ecke. Die ballferne Seite schiebt zur Mitte, ein schneller Seitenwechsel ist deshalb der Schwachpunkt.';
+    }else{
+      P[0]=tw(1.7);P[1]=[10.2+dx*.25,7.9];P[2]=[4.8+dx*.25,7.9];P[3]=[5.8+dx*.2,11.1];P[4]=[9.2+dx*.2,11.1];press=0;
+      title='Ball oben';
+      text='Position 1 setzt den Ballführer unter Druck. Die Positionen 2 und 3 stehen auf Höhe der Freiwurflinie und schließen die Passwege zu den Flügeln. Die Positionen 4 und 5 schützen den Korb.';
+    }
+    P.forEach(function(p){p[0]=cl(p[0],.6,W-.6);p[1]=cl(p[1],1,H-.6);});
+    return{P:P,press:press,title:title,text:text};
+  }
+
+  var O32=[2,0,1,4,3],O23=[0,1,4,3,2];
+  /* 2-3-Zone. Index: 0 vorne links, 1 vorne rechts, 2 hinten links, 3 hinten Mitte, 4 hinten rechts */
+  function zone23(bx,by){
+    var dx=bx-BX,ax=Math.abs(dx),sg=dx<0?-1:1;
+    var nF=sg>0?1:0,fF=1-nF,nB=sg>0?4:2,fB=sg>0?2:4,M=3;
+    var R=['Vorne links (1)','Vorne rechts (2)','Hinten links (3)','Hinten Mitte (4)','Hinten rechts (5)'];
+    function tw(d){var vx=BX-bx,vy=BY-by,l=Math.hypot(vx,vy)||1;return[bx+vx/l*d,by+vy/l*d];}
+    var P=[],press,title,text;
+    if(by>=6.5&&ax<3){
+      var C=[[5.6,8.8],[9.4,8.8],[4.8,10.8],[7.5,10.4],[10.2,10.8]];
+      C.forEach(function(p,i){P[i]=[p[0]+dx*.3,p[1]];});
+      press=by<9.5?nF:M;P[press]=tw(1.25);
+      title=by<9.5?'Ball am High Post':'Ball im Low Post';
+      text=R[press]+' stellt sich in den Weg, die übrigen ziehen sich zusammen. Die Zone ist eng, dafür werden Spieler außen frei. Achte darauf, wer jetzt offen steht.';
+    }else if(by>=9.8&&ax>=3){
+      P[nB]=tw(1.6);P[M]=[BX+sg*.9,11];P[nF]=[BX+sg*3.4,9];P[fF]=[BX-sg*1.2,8.8];P[fB]=[BX-sg*1.9,11];press=nB;
+      title='Ball in der Ecke';
+      text=R[nB]+' geht zur Ecke, '+R[M]+' sichert den Korb, '+R[nF]+' fällt zur Zone zurück. Die Schwäche: ein schneller Pass heraus zum Flügel.';
+    }else if(ax>=3&&by<7.8){
+      press=nF;P[nF]=tw(1.7);P[fF]=[BX-sg*.4,7.9];P[nB]=[BX+sg*3.4,10.3];P[M]=[BX+sg*.2,10];P[fB]=[BX-sg*2.2,10.6];
+      title='Ball am Flügel (oben)';
+      text=R[nF]+' geht zum Ball, '+R[fF]+' sichert den High Post. '+R[nB]+' deckt Flügel und Ecke, die Gegenseite schiebt zur Mitte.';
+    }else if(ax>=3){
+      press=nB;P[nB]=tw(1.7);P[nF]=[BX+sg*2.2,8.2];P[fF]=[BX-sg*1.2,8.4];P[M]=[BX+sg*.8,10.4];P[fB]=[BX-sg*1.6,10.8];
+      title='Ball am Flügel (unten)';
+      text=R[nB]+' tritt zum Ball heraus, '+R[nF]+' fällt zurück und deckt den High Post. Die Lücke liegt in der Ecke hinter ihm.';
+    }else{
+      press=nF;P[nF]=tw(1.7);P[fF]=[BX-sg*1.5,7.9];P[nB]=[BX+sg*3.2,10.6];P[M]=[BX,10];P[fB]=[BX-sg*3.2,10.6];
+      title='Ball oben';
+      text=R[nF]+' setzt Druck auf den Ball, '+R[fF]+' sichert die Mitte. Die drei Hinteren stehen vor dem Korb und decken Flügel und Ecken.';
+    }
+    P.forEach(function(p){p[0]=cl(p[0],.6,W-.6);p[1]=cl(p[1],1,H-.6);});
+    return{P:P,press:press,title:title,text:text};
+  }
+  function zoneFor(k,x,y){return k==='23'?zone23(x,y):zone(x,y);}
+
+  /* Zeichnen */
+  function setup(cv){
+    var r=cv.getBoundingClientRect();if(!r.width)return null;
+    var d=window.devicePixelRatio||1,w=Math.round(r.width*d);
+    if(cv.width!==w){cv.width=w;cv.height=Math.round(w*H/W);}
+    var c=cv.getContext('2d');c.setTransform(cv.width/W,0,0,cv.width/W,0,0);return c;
+  }
+  function court(c){
+    c.fillStyle=COURT;c.fillRect(0,0,W,H);
+    c.fillStyle=PAINT;c.fillRect(5.05,8.2,4.9,H-8.2);
+    c.strokeStyle=INK;c.lineWidth=.07;c.lineJoin='round';
+    c.strokeRect(.035,0,W-.07,H-.035);c.strokeRect(5.05,8.2,4.9,H-8.2);
+    c.beginPath();c.arc(BX,8.2,1.8,0,Math.PI*2);c.stroke();
+    c.beginPath();c.arc(BX,0,1.8,0,Math.PI);c.stroke();
+    c.beginPath();c.moveTo(.9,H);c.lineTo(.9,TY);
+    c.arc(BX,BY,6.75,Math.atan2(TY-BY,.9-BX),Math.atan2(TY-BY,W-.9-BX));
+    c.lineTo(W-.9,H);c.stroke();
+    c.beginPath();c.arc(BX,BY,1.25,Math.PI,2*Math.PI);c.stroke();
+    c.beginPath();c.moveTo(6.6,12.8);c.lineTo(8.4,12.8);c.lineWidth=.12;c.stroke();
+    c.beginPath();c.arc(BX,BY,.23,0,Math.PI*2);c.lineWidth=.07;c.strokeStyle='#ea580c';c.stroke();
+  }
+  function person(c,p,col,label,r){
+    r=r||.38;
+    c.beginPath();c.arc(p.x,p.y,r,0,Math.PI*2);c.fillStyle=col;c.fill();
+    c.lineWidth=.05;c.strokeStyle='rgba(0,0,0,.35)';c.stroke();
+    c.fillStyle='#fff';c.font='bold .4px Arial,sans-serif';c.textAlign='center';c.textBaseline='middle';
+    c.fillText(label,p.x,p.y+.02);
+  }
+  function ball(c,x,y){
+    c.beginPath();c.arc(x,y,.26,0,Math.PI*2);c.fillStyle=BALL;c.fill();
+    c.lineWidth=.06;c.strokeStyle='#7c2d12';c.stroke();
+    c.beginPath();c.moveTo(x-.26,y);c.lineTo(x+.26,y);c.stroke();
+  }
+  function hull(c,D,o){
+    o=o||O32;
+    c.beginPath();o.forEach(function(i,k){k?c.lineTo(D[i].x,D[i].y):c.moveTo(D[i].x,D[i].y);});c.closePath();
+    c.fillStyle='rgba(30,111,217,.12)';c.fill();
+    c.setLineDash([.25,.18]);c.lineWidth=.06;c.strokeStyle=DEF;c.stroke();c.setLineDash([]);
+  }
+  function ring(c,p,r,col,dash){
+    if(dash)c.setLineDash([.18,.12]);
+    c.beginPath();c.arc(p.x,p.y,r,0,Math.PI*2);c.lineWidth=.08;c.strokeStyle=col;c.stroke();c.setLineDash([]);
+  }
+  function freeList(A,D,skip){
+    var f=[];A.forEach(function(a,i){
+      if(i===skip)return;
+      var m=Math.min.apply(null,D.map(function(d){return Math.hypot(d.x-a.x,d.y-a.y);}));
+      if(m>FREE)f.push(i);
+    });return f;
+  }
+  function lerpTo(o,x,y,k){o.x+=(x-o.x)*k;o.y+=(y-o.y)*k;}
+  function rate(dt,s){return reduce?1:1-Math.exp(-dt*s);}
+
+  /* ---------- Simulation 1: Verteidigung mit Angreifern ---------- */
+  var cD=$('zsDef');
+  var FORM={
+    '1-3-1':[[7.5,3.6],[12.2,6.4],[2.8,6.4],[7.5,8.9],[4.3,12.3]],
+    '2-1-2':[[5.2,4.4],[9.8,4.4],[7.5,8.9],[5.2,12],[9.8,12]],
+    '5-Out':[[7.5,3.4],[12.6,5.8],[2.4,5.8],[13.2,11.2],[1.8,11.2]]};
+  var zkD='32',form='1-3-1',attD=FORM[form].map(function(p){return{x:p[0],y:p[1]};});
+  var bD={x:7.5,y:3.6},tD={x:7.5,y:3.6},holder=0,keyD='';
+  var defD=zoneFor(zkD,7.5,3.6).P.map(function(p){return{x:p[0],y:p[1]};});
+
+  function setTarget(x,y){
+    tD.x=cl(x,.4,W-.4);tD.y=cl(y,.8,H-.5);holder=-1;
+    attD.forEach(function(a,i){if(Math.hypot(a.x-tD.x,a.y-tD.y)<1.1){tD.x=a.x;tD.y=a.y;holder=i;}});
+  }
+  function pointer(e){var r=cD.getBoundingClientRect();setTarget((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H);}
+  cD.addEventListener('pointermove',pointer);
+  cD.addEventListener('pointerdown',pointer);
+  cD.addEventListener('keydown',function(e){
+    var k={ArrowLeft:[-.5,0],ArrowRight:[.5,0],ArrowUp:[0,-.5],ArrowDown:[0,.5]}[e.key];
+    if(k){e.preventDefault();setTarget(tD.x+k[0],tD.y+k[1]);}
+  });
+  var pre=[['Oben',0],['Flügel rechts',1],['Flügel links',2],['High Post',3],['Ecke/Baseline',4]];
+  pre.forEach(function(p){
+    var b=document.createElement('button');b.type='button';b.className='zs-btn';b.textContent=p[0];
+    b.onclick=function(){var a=attD[p[1]];setTarget(a.x,a.y);};$('zsPre').appendChild(b);
+  });
+  [['32','3–2-Zone'],['23','2–3-Zone']].forEach(function(z){
+    var b=document.createElement('button');b.type='button';b.className='zs-btn'+(z[0]===zkD?' on':'');b.textContent=z[1];b.setAttribute('aria-pressed',z[0]===zkD);
+    b.onclick=function(){zkD=z[0];each($('zsZoneKind').children,function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});};
+    $('zsZoneKind').appendChild(b);
+  });
+  Object.keys(FORM).forEach(function(k){
+    var b=document.createElement('button');b.type='button';b.className='zs-btn'+(k===form?' on':'');b.textContent=k;
+    b.setAttribute('aria-pressed',k===form);
+    b.onclick=function(){
+      form=k;FORM[k].forEach(function(p,i){attD[i].tx=p[0];attD[i].ty=p[1];});holder=-1;
+      each($('zsForm').children,function(x){var on=x.textContent===k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+      setTarget(tD.x,tD.y);
+    };$('zsForm').appendChild(b);
+  });
+  function frameD(dt){
+    var k=rate(dt,14),kd=rate(dt,6),ka=rate(dt,7);
+    attD.forEach(function(a){if(a.tx!==undefined)lerpTo(a,a.tx,a.ty,ka);});
+    if(holder>=0){tD.x=attD[holder].x;tD.y=attD[holder].y;}
+    lerpTo(bD,tD.x,tD.y,k);
+    var Z=zoneFor(zkD,bD.x,bD.y);
+    Z.P.forEach(function(p,i){lerpTo(defD[i],p[0],p[1],kd);});
+    var f=freeList(attD,defD,holder);
+    var key=zkD+Z.title+Z.press+'|'+f.join()+'|'+holder;
+    if(key!==keyD){keyD=key;
+      $('zsDefTitle').textContent=Z.title;$('zsDText').textContent=Z.text;
+      $('zsDefOpen').textContent=f.length?'Frei: '+f.map(function(i){return 'O'+(i+1);}).join(', '):'Kein Angreifer frei';
+      $('zsDefHolder').textContent=holder>=0?'Ball bei O'+(holder+1):'Ball wird frei geführt (Dribbling)';}
+    var c=setup(cD);if(!c)return;court(c);
+    if($('zsShowZone').checked)hull(c,defD,zkD==='23'?O23:O32);
+    f.forEach(function(i){c.setLineDash([.15,.15]);c.beginPath();c.moveTo(bD.x,bD.y);c.lineTo(attD[i].x,attD[i].y);c.lineWidth=.05;c.strokeStyle=OK;c.stroke();c.setLineDash([]);});
+    defD.forEach(function(p,i){if(i===Z.press)ring(c,p,.62,BALL);person(c,p,DEF,String(i+1));});
+    attD.forEach(function(p,i){if(f.indexOf(i)>=0)ring(c,p,.68,OK,true);person(c,p,ATT,'O'+(i+1),.42);});
+    ball(c,bD.x+(holder>=0?.34:0),bD.y-(holder>=0?.34:0));
+  }
+
+  /* ---------- Simulation 2: Angriffs-Simulator (alle Spielzüge) ---------- */
+  var cA=$('zsAtt'),DATA={"pnr":[{"a":[[7.5,3.93],[12.6,4.83],[2.4,4.83],[4.5,9.3],[7.5,7.36]],"d":[[7.95,4.68],[11.85,5.12],[2.85,5.12],[4.8,8.85],[7.05,6.17]],"h":0},{"a":[[6.15,4.23],[12.6,4.83],[2.4,4.83],[4.5,9.3],[6.45,4.98]],"d":[[6.45,5.87],[11.85,5.12],[2.85,5.12],[4.8,8.85],[7.2,6.32]],"h":0},{"a":[[5.7,4.83],[12.6,4.83],[2.4,4.83],[4.5,9.3],[7.5,9.89]],"d":[[6,5.12],[11.85,5.12],[2.85,5.12],[4.8,8.85],[7.5,8.85]],"h":0},{"a":[[5.7,4.83],[12.6,4.83],[2.4,4.83],[4.5,9.3],[7.5,9.89]],"d":[[6.45,7.21],[11.85,5.12],[2.85,5.12],[4.8,8.85],[7.5,9.3]],"h":4}],"gag":[{"a":[[7.5,3.93],[2.7,6.02],[12.3,4.83],[4.5,9],[7.5,7.66]],"d":[[7.95,4.53],[3.3,6.32],[11.7,4.83],[4.8,8.55],[7.5,6.61]],"h":0},{"a":[[7.08,10.04],[2.7,6.02],[12.3,4.83],[4.5,9],[7.5,7.66]],"d":[[7.35,9],[3.6,6.17],[11.7,4.83],[4.8,8.55],[6,7.21]],"h":1},{"a":[[7.08,10.04],[2.7,6.02],[12.3,4.83],[4.5,9],[7.5,7.66]],"d":[[7.2,9.74],[3.3,5.96],[11.7,4.83],[4.8,8.55],[6,7.21]],"h":0},{"a":[[7.5,11.98],[2.7,6.02],[12.3,4.83],[4.5,9],[7.5,7.66]],"d":[[7.5,11.08],[3.3,5.96],[11.7,4.83],[4.8,8.55],[6,7.21]],"h":0}],"passcut":[{"a":[[7.5,4.23],[12.3,6.91],[2.7,6.91],[12,2.14],[3,2.14]],"d":[[8.1,4.83],[11.85,6.17],[3.15,6.17],[11.55,2.59],[3.45,2.59]],"h":0},{"a":[[9,9.89],[12.3,6.91],[2.7,6.91],[12,2.14],[3,2.14]],"d":[[9,7.81],[11.4,6.61],[3.15,6.17],[11.55,2.59],[3.45,2.59]],"h":1},{"a":[[9,9.89],[12.3,6.91],[2.7,6.91],[12,2.14],[3,2.14]],"d":[[9,9.3],[10.5,7.81],[3.15,6.17],[11.55,2.59],[3.45,2.59]],"h":0},{"a":[[7.5,11.98],[12.3,6.91],[2.7,6.91],[12,2.14],[3,2.14]],"d":[[7.8,10.49],[10.5,7.81],[3.15,6.17],[11.55,2.59],[3.45,2.59]],"h":0}],"motion":[{"a":[[7.5,3.93],[12.3,6.02],[2.7,6.02],[5.1,8.4],[7.5,7.21]],"d":[[7.95,4.68],[11.85,6.32],[3.15,6.32],[4.95,9],[7.35,7.96]],"h":0},{"a":[[7.5,3.93],[12.3,6.02],[2.7,6.02],[5.1,8.4],[7.5,7.21]],"d":[[4.5,4.23],[11.85,6.32],[3.45,6.02],[5.1,8.7],[7.35,7.96]],"h":2},{"a":[[9,9],[12.3,6.02],[5.7,8.7],[5.1,8.4],[7.5,7.21]],"d":[[8.7,7.81],[11.85,6.32],[5.4,8.4],[5.1,8.7],[7.95,8.25]],"h":2},{"a":[[9,9],[12.3,6.02],[5.7,8.7],[5.1,8.4],[7.5,7.21]],"d":[[8.7,8.4],[11.85,6.32],[6,7.81],[5.1,8.7],[7.95,8.25]],"h":0}],"horns":[{"a":[[7.5,3.93],[2.1,4.83],[12.9,4.83],[5.1,8.1],[9.9,8.1]],"d":[[7.95,4.68],[5.4,7.36],[9.6,7.36],[2.55,5.27],[12.45,5.27]],"h":0},{"a":[[7.2,6.02],[2.1,4.83],[12.9,4.83],[5.1,8.1],[9.9,8.1]],"d":[[7.5,5.27],[5.4,7.36],[9.6,7.36],[2.55,5.27],[12.45,5.27]],"h":0},{"a":[[7.2,6.02],[2.1,4.83],[12.9,4.83],[7.05,9.89],[9,10.19]],"d":[[7.35,6.17],[6.75,9.3],[8.7,9.59],[2.55,5.27],[12.45,5.27]],"h":0},{"a":[[7.2,6.02],[2.1,4.83],[12.9,4.83],[7.05,9.89],[9,10.19]],"d":[[7.05,8.7],[7.2,9.59],[8.7,9.59],[2.55,5.27],[12.45,5.27]],"h":3}],"dho":[{"a":[[5.4,3.93],[12.6,4.83],[12.3,9.59],[2.7,4.83],[7.5,6.91]],"d":[[5.85,4.23],[7.95,7.81],[12,5.27],[11.85,9.15],[3.15,5.27]],"h":0},{"a":[[6.96,6.17],[12.6,4.83],[12.3,9.59],[2.7,4.83],[7.5,6.91]],"d":[[6.75,5.57],[7.35,6.61],[12,5.27],[11.85,9.15],[3.15,5.27]],"h":0},{"a":[[6.96,6.17],[12.6,4.83],[12.3,9.59],[2.7,4.83],[7.5,6.91]],"d":[[6.45,5.87],[7.2,6.02],[12,5.27],[11.85,9.15],[3.15,5.27]],"h":0},{"a":[[7.95,8.1],[12.6,4.83],[12.3,9.59],[2.7,4.83],[7.5,6.91]],"d":[[7.5,6.91],[8.1,7.36],[12,5.27],[11.85,9.15],[3.15,5.27]],"h":0}],"floppy":[{"a":[[7.5,4.23],[3.3,3.93],[6,6.61],[5.4,4.83],[9.6,4.83]],"d":[[3.75,4.38],[6.45,6.32],[9,4.83],[6.15,4.68],[7.95,4.68]],"h":0},{"a":[[7.5,4.23],[4.8,6.61],[6,6.61],[5.4,4.83],[9.6,4.83]],"d":[[4.5,6.17],[5.55,6.61],[9,4.83],[6.15,4.68],[7.95,4.68]],"h":0},{"a":[[7.5,4.23],[13.2,8.1],[6,6.61],[5.4,4.83],[9.6,4.83]],"d":[[9,6.91],[8.25,7.36],[9,4.83],[6.15,4.68],[9,5.72]],"h":1}],"postup":[{"a":[[7.5,4.23],[12,2.44],[12.6,6.02],[2.7,6.32],[4.8,10.49]],"d":[[7.95,4.83],[11.55,3.19],[11.85,5.87],[3.15,6.76],[5.55,9.45]],"h":0},{"a":[[7.5,4.23],[12,2.44],[12.6,6.02],[2.7,6.32],[4.8,10.49]],"d":[[6.3,4.83],[11.55,3.19],[11.85,5.87],[3,6.47],[5.55,9.45]],"h":3},{"a":[[7.5,4.23],[12,2.44],[12.6,6.02],[2.7,6.32],[4.2,11.38]],"d":[[6.3,4.83],[11.55,3.19],[11.85,5.87],[3,6.47],[4.5,10.49]],"h":3},{"a":[[7.5,4.23],[12,2.44],[12.6,6.02],[2.7,6.32],[4.2,11.38]],"d":[[6.3,4.83],[11.55,3.19],[11.85,5.87],[3.6,9],[4.65,10.79]],"h":4}],"spain":[{"a":[[7.5,3.93],[12.6,4.83],[12.3,9.59],[4.5,6.32],[7.5,7.36]],"d":[[7.95,4.53],[6.9,6.32],[5.4,5.87],[11.85,4.83],[12,9.3]],"h":0},{"a":[[7.5,3.93],[12.6,4.83],[12.3,9.59],[4.5,6.32],[6.45,4.83]],"d":[[7.2,4.83],[6.75,5.57],[5.4,5.87],[11.85,4.83],[12,9.3]],"h":0},{"a":[[7.5,3.93],[12.6,4.83],[12.3,9.59],[7.05,4.83],[7.5,9.89]],"d":[[7.65,5.12],[7.2,9.3],[6,5.42],[11.85,4.83],[12,9.3]],"h":0},{"a":[[7.5,3.93],[12.6,4.83],[12.3,9.59],[7.05,4.83],[7.5,9.89]],"d":[[7.35,6.61],[7.5,9],[6,5.42],[11.85,4.83],[12,9.3]],"h":4}],"fastbreak":[{"a":[[7.5,4.83],[2.4,6.02],[12.6,6.02],[4.5,3.93],[7.5,1.85]],"d":[[7.8,9],[6,8.1],[9.6,8.1],[6.6,6.61],[8.7,6.32]],"h":4},{"a":[[7.5,4.83],[2.4,6.02],[12.6,6.02],[4.5,3.93],[7.5,1.85]],"d":[[7.8,9],[6,8.1],[9.6,8.1],[6.9,4.83],[9,4.23]],"h":0},{"a":[[7.5,10.19],[3.6,11.38],[11.4,11.38],[6.9,8.7],[7.5,1.85]],"d":[[7.5,10.49],[4.8,11.08],[9.9,11.08],[6.9,8.1],[9,7.81]],"h":0},{"a":[[7.5,10.19],[3.6,11.38],[11.4,11.38],[6.9,8.7],[7.5,1.85]],"d":[[7.5,10.49],[4.2,10.79],[10.8,11.08],[6.9,8.1],[9,7.81]],"h":2}]};
+  var SH=[BX,BY-.2];
+  var TX={
+   pnr:['Pick and Roll',[
+    ['Ausgangslage','Der PG dribbelt oben, der Center kommt zum Block. Die Außenspieler halten ihre Positionen und sorgen für Abstand.','Position 1 verteidigt den Ballführer, Position 5 den Center. Das Team sollte vorher festlegen, ob es Drop, Hedge oder Switch spielt.'],
+    ['Block steht','Der Center stellt einen stabilen Block am Verteidiger des PG. Der PG wartet, bis der Block steht.','Der Ballverteidiger muss über oder durch den Block. Position 5 ruft die Aktion an und bleibt tief (Drop) oder tritt kurz heraus (Hedge).'],
+    ['Rollen und Ziehen','Der Center rollt sofort zum Korb, der PG zieht am Block vorbei. Beide Optionen sind gleichzeitig gefährlich.','Position 5 muss den Ballführer stoppen und den Roll im Blick behalten. Position 1 schließt von hinten auf.'],
+    ['Pass zum Center','Wird der PG gestoppt, folgt der Pass zum rollenden Center oder nach außen. Eine Rückgabe zum Neuaufbau ist ebenfalls erlaubt.','Die Hilfe kommt von der Seite. Wer hilft, ruft es früh und kehrt sofort zu seinem Gegenspieler zurück.']],
+    'Typische Fehler: Der Center rollt zu früh oder zu langsam, die Außenspieler stehen zu eng zusammen.'],
+   gag:['Give and Go',[
+    ['Ausgangslage','Der PG hat oben den Ball, O2 bietet sich auf dem Flügel an.','Jeder Verteidiger steht bei seinem Gegenspieler, Position 2 verteidigt den Flügel eng.'],
+    ['Pass und Lauf','Der PG passt zu O2 und läuft sofort zum Korb. Die Bewegung beginnt direkt nach dem Pass.','Der Verteidiger des Passgebers darf dem Ball nicht nachschauen. Er sieht Ball und Gegner gleichzeitig und folgt dem Laufweg.'],
+    ['Rückpass','O2 spielt den Ball zurück zum frei laufenden PG.','Hilfe von der Seite kann den Rückpass abfangen, wenn sie früh startet.'],
+    ['Abschluss','Der PG schließt mit einem Korbleger ab.','Der Center schützt den Korb, alle anderen boxen aus und sichern den Rebound.']],
+    'Typischer Fehler: Der Passgeber bleibt stehen und schaut zu. Der Spielzug lebt von der Bewegung nach dem Pass.'],
+   passcut:['Pass and Cut (5-Out)',[
+    ['5-Out-Aufbau','Alle fünf stehen außen, die Zone bleibt frei.','Ohne Spieler in der Zone fehlt die natürliche Hilfe. Die Verteidiger müssen Laufwege früh erkennen.'],
+    ['Pass und Schnitt','Der Ballführer passt nach außen und schneidet zum Korb. Ist kein Pass möglich, läuft er auf die ballferne Seite.','Der Verteidiger folgt dem Schnitt mit Körperkontakt und bleibt zwischen Ball und Gegner.'],
+    ['Rückpass','Der Passempfänger prüft zuerst den Schnitt und spielt den Ball zurück.','Der Verteidiger des Passempfängers gibt den Pass nicht frei, ein Schritt in den Passweg erschwert ihn.'],
+    ['Abschluss','Abschluss am Korb nach dem Schnitt.','Die Hilfe von der ballfernen Seite entscheidet, ob der Korbleger frei ist.']],
+    'Grundregel: Nicht alle schneiden gleichzeitig, sonst ist die Zone überfüllt.'],
+   motion:['Motion Offense',[
+    ['Aufbau','Fünf Spieler stehen mit Abstand. Es gibt keinen festen Ablauf, nur Prinzipien: Abstand halten, nach jedem Pass bewegen, Blocks nutzen.','Jeder Spieler verteidigt seinen Gegner. Nach jedem Pass bewegen sich alle fünf neu.'],
+    ['Pass zum Flügel','Der PG passt auf den Flügel und schneidet.','Der Ballverteidiger folgt dem Passgeber nicht blind, die Hilfeseite bleibt wach.'],
+    ['Schnitt zur Mitte','Der Ballführer sucht zuerst den freien Korbweg, dann den freien Werfer, dann die nächste Option. Mitspieler füllen freie Räume.','Die Verteidiger kommunizieren Cuts und halten den Blick auf Ball und Gegner.'],
+    ['Rückpass','Der Ball geht zurück, die Bewegung beginnt von vorn.','Wer geschlagen wurde, erholt sich zurück, die Nachbarn helfen kurz.']],
+    'Die drei Grundprinzipien: Abstand halten, nach jedem Pass bewegen, Blocks sinnvoll nutzen.'],
+   horns:['Horns',[
+    ['Aufbau','Zwei Big Men stehen an den hohen Blocks, die Flügel außen.','Die Positionen 4 und 5 verteidigen die Blocksteller, die Flügel bleiben bei ihren Gegnern.'],
+    ['Ball in die Mitte','Der PG dribbelt in die Mitte und wählt eine Seite.','Der Ballverteidiger lenkt ihn zu einer Seite, damit er nicht beide Optionen gleichzeitig hat.'],
+    ['Block und Roll','Ein Blocksteller stellt den Block und rollt, der andere bleibt als zweite Option.','Der Gegner muss früh entscheiden, welchen Block er verteidigt.'],
+    ['Pass zum Big Man','Der PG passt zum abrollenden Big Man.','Die Hilfe kommt schnell von der Seite, der Gegenspieler erholt sich zurück.']],
+    'Vorteil: Der Gegner muss früh entscheiden, wie er die beiden Blocksteller verteidigt.'],
+   dho:['Dribble Handoff',[
+    ['Aufbau','Der Center wartet an der Seite der Zone, der PG dribbelt zu ihm.','Der Verteidiger des Centers bleibt tief, der Ballverteidiger bleibt am PG.'],
+    ['Zum Center dribbeln','Der PG läuft eng am Center vorbei.','Beide Verteidiger halten Kontakt und sprechen ab: durchgehen oder wechseln.'],
+    ['Übergabe','Der Center übergibt den Ball sofort, der PG nimmt ihn in Bewegung an.','Bleibt der Ballverteidiger am Übergabepunkt hängen, ist der Weg frei.'],
+    ['Zug zum Korb','Der PG greift den Korb an oder wirft aus der Bewegung.','Der Korbschützer hilft, die Außenspieler bleiben bei ihren Gegnern.']],
+    'Die Übergabe muss sofort erfolgen. Wer zögert, gibt dem Verteidiger Zeit.'],
+   floppy:['Floppy (Werfer freispielen)',[
+    ['Aufbau','Der Werfer startet nahe der Grundlinie, zwei Blocksteller warten in der Zone.','Der Verteidiger des Werfers folgt ihm, die Blocksteller werden verteidigt.'],
+    ['Werfer läuft um die Blocks','Der Werfer läuft um die Blocks. Er muss zeitlich abgestimmt loslaufen, sonst läuft er ins Leere.','Hier hilft Kommunikation: Switch oder Durchgehen früh ansagen. Wer an Blocks hängen bleibt, verliert den Schützen.'],
+    ['Pass und Wurf','Der PG passt zum freigelaufenen Werfer.','Closeout mit kontrollierten Schritten, damit der Werfer nicht vorbeizieht.']],
+    'Wichtig: Die Blocks müssen zeitlich abgestimmt sein.'],
+   postup:['Post-Up',[
+    ['Aufbau','O5 will in den Post, die anderen halten Abstand.','Position 5 verteidigt vor oder seitlich des Posts, damit der Pass erschwert wird.'],
+    ['Pass zum Flügel','Der Ball geht auf den Flügel, von dort wird der Post angespielt.','Der Flügelverteidiger erschwert den Pass in den Post.'],
+    ['Post besetzen','O5 sichert die Position nahe am Korb und fordert den Ball.','Position 5 kämpft um die Position und hält Körperkontakt.'],
+    ['Pass in den Post','Der Post-Spieler dreht sich zur Mitte oder Grundlinie und sucht den Abschluss. Hilft der Gegner doppelt, passt er nach außen.','Beim Doppeln müssen die anderen drei Passwege sichern.']],
+    'Wichtig: Die übrigen Spieler halten Abstand, sonst hat der Post-Spieler keinen Raum.'],
+   spain:['Spain Pick and Roll',[
+    ['Aufbau','Der Center startet am Block, ein zweiter Big Man wartet am Rand.','Die Verteidiger sprechen vorher ab, wie der Pick and Roll verteidigt wird.'],
+    ['Erster Block','Der Center stellt den ersten Block für den PG.','Der Ballverteidiger geht über den Block, der Center-Verteidiger bleibt tief.'],
+    ['Roll und zweiter Block','Der Center rollt, ein zweiter Spieler blockt dessen Verteidiger.','Der Verteidiger des Rollers wird von hinten geblockt und verliert ihn. Das ist die Stärke des Spielzugs.'],
+    ['Pass zum Center','Der PG passt zum frei rollenden Center.','Die Hilfe von der ballfernen Seite muss sehr schnell sein.']],
+    'Schwierigkeit: Alle Spieler müssen exakt zusammenarbeiten.'],
+   fastbreak:['Fast Break',[
+    ['Rebound','Der Center sichert den Rebound.','Die Verteidigung muss sofort zurücklaufen (Transition Defense).'],
+    ['Erster Pass','Schneller, kontrollierter Pass zum PG.','Der erste Zurücklaufende verlangsamt den Ballführer.'],
+    ['Sprint auf drei Spuren','Die Flügel sprinten auf den Außenbahnen, die Mitte läuft zum Korb.','Wenige Verteidiger gegen viele Angreifer: Korb schützen, Ballführer verlangsamen.'],
+    ['Pass zum Flügel','Der PG passt auf den Flügel oder zieht selbst.','Priorität: Korb schützen, dann freie Schützen zuordnen.']],
+    'Grundregel: Schnelligkeit ist wichtig, aber ein überhasteter Abschluss zerstört den Vorteil.']
+  };
+  var PL=[];
+  /* Verteidiger nie direkt unter den Angreifer zeichnen: Mindestabstand 0,95 m, Richtung Korb */
+  function spread(s){
+    var d=s.d.map(function(p,i){
+      var a=s.a[i],dx=p[0]-a[0],dy=p[1]-a[1],l=Math.hypot(dx,dy);
+      if(l>=.95)return p;
+      if(l<.05){dx=BX-a[0];dy=BY-a[1];l=Math.hypot(dx,dy)||1;}
+      return[cl(a[0]+dx/l*.95,.6,W-.6),cl(a[1]+dy/l*.95,1,H-.6)];
+    });
+    return{a:s.a,d:d,h:s.h};
+  }
+  Object.keys(TX).forEach(function(k){
+    PL.push({key:k,name:TX[k][0],kind:'man',tip:TX[k][2],steps:TX[k][1],states:DATA[k].map(spread)});
+  });
+  /* Spielzüge gegen Zonen: viel Ballbewegung, die Verteidiger folgen dem Zonenmodell */
+  var S0=[[7.5,3.6],[12.2,6.4],[2.8,6.4],[7.5,5.9],[4.2,12.2]];
+  var OV={1:[11.9,6.6],2:[13.4,11.6],3:[8.8,9],4:[3.6,11.8]},OV2={1:[11.9,6.6],2:[13.4,11.6],3:[9.6,11.4],4:[3.6,11.8]};
+  var HP={3:[7.9,8.6]},DR={0:[7.5,7.5]},DR2={0:[7.5,8.5]};
+  function zp(name,tip,L){PL.push({name:name,kind:'zone',tip:tip,
+    steps:L.map(function(s){return[s[2],s[3]];}),
+    states:L.map(function(s){return{a:S0.map(function(p,i){return s[0][i]||p;}),h:s[1]};})});}
+  zp('High-Post-Flash',{'32':'Die Lücke liegt an der Freiwurflinie, zwischen den drei vorderen Verteidigern.','23':'Die Lücke liegt in der Mitte, zwischen den zwei vorderen Verteidigern und dem hinteren Mittelmann.'},[
+   [{},0,'Aufstellung 1-3-1','Fünf Angreifer stehen in den Lücken der Zone: Spielmacher oben, zwei Flügel, ein Spieler oberhalb der Freiwurflinie, einer an der Grundlinie.'],
+   [{},1,'Pass zum Flügel','Der Pass zieht einen Verteidiger zum Ball, die anderen müssen verschieben.'],
+   [HP,1,'Flash in die Mitte','Der große Spieler läuft in die Lücke zwischen den Verteidigern. Dort muss ihn immer jemand übernehmen.'],
+   [HP,3,'Pass in den High Post','Der Ball im High Post lässt die Zone zusammenfallen. Achte darauf, wer am Rand frei wird.'],
+   [HP,2,'Seitenwechsel','Aus der Mitte geht der Ball auf die ballferne Seite. Die Zone muss weit verschieben.'],
+   [HP,-1,'Wurf','Ist der Flügelspieler frei, wirft er. Sonst bleibt der Ball in Bewegung.']]);
+  zp('Ball-Reversal (Seitenwechsel)',{'32':'Gegen die 3–2-Zone ist der Weg von Flügel zu Flügel weit. Wer die Seite schnell wechselt, findet einen freien Außenspieler.','23':'Gegen die 2–3-Zone reißen die Wechsel die Ecken und die ballferne Seite auf.'},[
+   [{},0,'Aufstellung','Der Ball muss schneller laufen als die Verteidiger. Ziel ist eine Seite, auf der die Zone zu spät kommt.'],
+   [{},1,'Pass nach rechts','Die Zone verschiebt nach rechts.'],
+   [{},0,'Zurück nach oben','Der Ball geht sofort zurück zur Mitte, ohne zu dribbeln.'],
+   [{},2,'Pass nach links','Jetzt muss die Zone schon wieder die Seite wechseln. Prüfe, ob O3 frei ist.'],
+   [{},-1,'Wurf','Der Wurf fällt aus der Bewegung, solange der Verteidiger noch läuft.']]);
+  zp('Skip-Pass',{'32':'Die ballferne Seite ist dünn besetzt, weil die hintere Reihe zum Ball schiebt.','23':'Der Skip-Pass trifft die Ecke oder den Flügel der Gegenseite, wo nur ein Verteidiger steht.'},[
+   [{},0,'Aufstellung','Die Zone verteidigt stark auf der Ballseite. Der schnelle Seitenwechsel nutzt genau das.'],
+   [{},1,'Ball auf den Flügel','Die Zone verschiebt nach rechts, die linke Seite wird dünn besetzt.'],
+   [{},2,'Skip-Pass','Der Pass über das Feld ist schneller als die Zone. Prüfe, ob der Empfänger kurz frei steht.'],
+   [{},-1,'Wurf','Ein schneller Wurf nach dem Skip-Pass ist oft der beste, weil der Verteidiger noch läuft.']]);
+  zp('Dribbling in die Lücke und Kick-out',{'32':'Das Dribbling zieht die drei vorderen Verteidiger zusammen, der Pass nach außen kommt frei an.','23':'Das Dribbling zieht die beiden vorderen und den Mittelmann an, die Flügel werden frei.'},[
+   [{},0,'Aufstellung','Der Spielmacher sucht die Lücke zwischen den Verteidigern, statt sofort zu passen.'],
+   [DR,0,'Dribbling in die Lücke','Der Dribbler läuft in den Raum zwischen den Verteidigern. Mehrere müssen auf ihn reagieren.'],
+   [DR2,0,'Zone kollabiert','Zwei oder mehr Verteidiger stehen jetzt beim Ball. Außen wird es frei.'],
+   [DR2,2,'Kick-out','Der Pass zurück nach außen kommt, bevor die Zone wieder steht.'],
+   [DR2,-1,'Wurf','Freier Wurf, wenn der grüne Ring um den Schützen sichtbar ist.']]);
+  zp('Überzahl rechts',{'32':'Drei Angreifer gegen zwei bis drei Verteidiger auf einer Seite: Die Überzahl entscheidet.','23':'Gegen die 2–3-Zone entsteht die Überzahl, weil nur der Flügel- und der Eckverteidiger rechts stehen.'},[
+   [OV,0,'Überzahl-Aufstellung','Drei Angreifer stehen rechts: Flügel, Ecke und ein Spieler nahe der Zone.'],
+   [OV,1,'Ball zum Flügel','Ein Verteidiger muss zum Ball herauskommen.'],
+   [OV2,2,'Ball in die Ecke','Jetzt muss der nächste Verteidiger zur Ecke. Der Spieler am Korb läuft in die Lücke.'],
+   [OV2,3,'Pass zum Korb','Der Spieler am Korb bekommt den Ball. Er ist frei, wenn kein Verteidiger näher als 2 m steht.'],
+   [OV2,-1,'Abschluss','Korbleger oder kurzer Wurf.']]);
+
+  var mode='man',pl=0,st=0,auto=false,autoT=0,keyA='',hideD=false;
+  var lastPl={man:0,zone:PL.findIndex(function(p){return p.kind==='zone';})};
+  var attA=PL[0].states[0].a.map(function(p){return{x:p[0],y:p[1]};}),bA={x:7.5,y:3.6};
+  var defA=PL[0].states[0].d.map(function(p){return{x:p[0],y:p[1]};});
+  function kind(){return mode==='man'?'man':'zone';}
+  function zk(){return mode==='z23'?'23':'32';}
+  function tipOf(P){return typeof P.tip==='string'?P.tip:P.tip[zk()];}
+  function rebuildSel(){
+    var sl=$('zsPlaySel');sl.innerHTML='';
+    PL.forEach(function(p,i){if(p.kind!==kind())return;var o=document.createElement('option');o.value=i;o.textContent=p.name;sl.appendChild(o);});
+  }
+  $('zsPlaySel').onchange=function(){pl=+this.value;st=0;buildSteps();ui();};
+  function setMode(m){
+    var old=kind();lastPl[old]=pl;mode=m;
+    if(kind()!==old){pl=lastPl[kind()];st=0;rebuildSel();buildSteps();}
+    ui();
+  }
+  function buildSteps(){
+    var box=$('zsSteps');box.innerHTML='';
+    PL[pl].steps.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='zs-btn';b.textContent=(i+1);b.title=s[0];b.setAttribute('aria-label','Schritt '+(i+1)+': '+s[0]);
+      b.onclick=function(){st=i;ui();};box.appendChild(b);});
+  }
+  function ui(){
+    var P=PL[pl],s=P.steps[st];
+    $('zsPlaySel').value=pl;
+    $('zsAttTitle').textContent=s[0];$('zsAtkText').textContent=s[1];$('zsTip').textContent=tipOf(P);
+    $('zsPrev').disabled=st===0;$('zsNext').disabled=st===P.steps.length-1;
+    each($('zsSteps').children,function(b,i){b.classList.toggle('on',i===st);b.setAttribute('aria-pressed',i===st);});
+    [['zsModeMan','man'],['zsModeZ32','z32'],['zsModeZ23','z23']].forEach(function(m){
+      var on=mode===m[1];$(m[0]).classList.toggle('on',on);$(m[0]).setAttribute('aria-pressed',on);});
+    $('zsZoneNote').hidden=mode==='man';
+    $('zsDefBox').hidden=hideD;$('zsOpen').hidden=hideD;
+    keyA='';
+  }
+  $('zsModeMan').onclick=function(){setMode('man');};
+  $('zsModeZ32').onclick=function(){setMode('z32');};
+  $('zsModeZ23').onclick=function(){setMode('z23');};
+  $('zsHideDef').onchange=function(){hideD=this.checked;ui();};
+  function next(){if(st<PL[pl].steps.length-1){st++;ui();}}
+  function prev(){if(st>0){st--;ui();}}
+  function advance(){if(st<PL[pl].steps.length-1)st++;else st=0;ui();}   /* Klick: weiter, am Ende wieder von vorn */
+  $('zsPrev').onclick=prev;$('zsNext').onclick=next;
+  $('zsAuto').onclick=function(e){auto=!auto;autoT=0;e.currentTarget.textContent=auto?'❚❚ Pause':'▶ Automatisch';};
+  cA.addEventListener('click',advance);
+  $('zsAttCard').addEventListener('keydown',function(e){
+    var t=e.target.tagName;if(t==='SELECT'||t==='INPUT')return;
+    if(e.key==='ArrowRight'){e.preventDefault();next();}
+    else if(e.key==='ArrowLeft'){e.preventDefault();prev();}
+    else if((e.key===' '||e.code==='Space')&&t==='CANVAS'){e.preventDefault();advance();}
+  });
+  function arrow(c,x1,y1,x2,y2,col,dash){
+    var l=Math.hypot(x2-x1,y2-y1);if(l<.7)return;
+    var ux=(x2-x1)/l,uy=(y2-y1)/l,sx=x1+ux*.5,sy=y1+uy*.5,ex=x2-ux*.5,ey=y2-uy*.5;
+    c.strokeStyle=col;c.fillStyle=col;c.lineWidth=.06;if(dash)c.setLineDash([.2,.15]);
+    c.beginPath();c.moveTo(sx,sy);c.lineTo(ex,ey);c.stroke();c.setLineDash([]);
+    c.beginPath();c.moveTo(ex,ey);c.lineTo(ex-ux*.32-uy*.16,ey-uy*.32+ux*.16);c.lineTo(ex-ux*.32+uy*.16,ey-uy*.32-ux*.16);c.closePath();c.fill();
+  }
+  function frameA(dt){
+    var P=PL[pl],last=P.states.length-1;
+    if(auto){autoT+=dt;if(autoT>2.8){autoT=0;if(st<last){st++;ui();}else{auto=false;$('zsAuto').textContent='▶ Automatisch';}}}
+    var S=P.states[st],k=rate(dt,5),kb=rate(dt,9),shot=S.h<0,man=mode==='man'&&!!S.d;
+    attA.forEach(function(a,i){lerpTo(a,S.a[i][0],S.a[i][1],k);});
+    var bt=shot?{x:SH[0],y:SH[1]}:attA[S.h];lerpTo(bA,bt.x,bt.y,kb);
+    var Z=null;
+    if(man){S.d.forEach(function(p,i){lerpTo(defA[i],p[0],p[1],rate(dt,4));});}
+    else if(!shot){Z=zoneFor(zk(),bA.x,bA.y);Z.P.forEach(function(p,i){lerpTo(defA[i],p[0],p[1],rate(dt,6));});}
+    var f=freeList(attA,defA,shot?-1:S.h);
+    var key=[pl,st,mode,f.join(),Z?Z.title:'',hideD].join('|');
+    if(key!==keyA){keyA=key;
+      $('zsOpen').textContent=f.length?'Frei: '+f.map(function(i){return 'O'+(i+1);}).join(', '):'Kein Angreifer frei';
+      $('zsDefLabel').textContent=man?'Verteidigung (Mann-Mann)':'Verteidigung ('+(zk()==='23'?'2–3':'3–2')+'-Zone)';
+      $('zsDefText').textContent=man?P.steps[st][2]:(Z?Z.text:'Der Wurf fällt, jetzt zählt der Rebound.');
+      cA.setAttribute('aria-label',P.name+', Schritt '+(st+1)+' von '+P.steps.length+'. Klick oder Leertaste: nächster Schritt.');}
+    var c=setup(cA);if(!c)return;court(c);
+    if(!man&&!hideD)hull(c,defA,zk()==='23'?O23:O32);
+    var pv=st>0?P.states[st-1]:null;
+    if(pv){
+      attA.forEach(function(a,i){arrow(c,pv.a[i][0],pv.a[i][1],S.a[i][0],S.a[i][1],'rgba(229,57,53,.55)',false);});
+      if(pv.h>=0&&S.h>=0&&pv.h!==S.h)arrow(c,pv.a[pv.h][0],pv.a[pv.h][1],S.a[S.h][0],S.a[S.h][1],BALL,true);
+    }
+    if(!hideD){f.forEach(function(i){ring(c,attA[i],.68,OK,true);});defA.forEach(function(p,i){person(c,p,DEF,String(i+1));});}
+    attA.forEach(function(p,i){person(c,p,ATT,'O'+(i+1),.42);});
+    ball(c,bA.x+.34,bA.y-.34);
+    c.fillStyle=INK;c.font='bold .45px Arial,sans-serif';c.textAlign='left';c.textBaseline='top';
+    c.fillText('Schritt '+(st+1)+' von '+(last+1),.3,.3);
+  }
+  rebuildSel();buildSteps();ui();
+  window.zsShowPlay=function(k){var i=PL.findIndex(function(p){return p.key===k;});if(i<0)return;lastPl.man=i;if(kind()!=='man')setMode('man');pl=i;st=0;auto=false;$('zsAuto').textContent='▶ Automatisch';rebuildSel();buildSteps();ui();};
+
+  /* Leertaste in den Simulationen nicht an die Diagramm-Animation weiterreichen */
+  each(document.querySelectorAll('.zs'),function(el){el.addEventListener('keydown',function(e){e.stopPropagation();});});
+  function active(cv){var s=cv.closest('section');return s&&s.classList.contains('active');}
+  var last=performance.now();
+  (function loop(now){
+    var dt=Math.min(.05,(now-last)/1000);last=now;
+    if(active(cD))frameD(dt);
+    if(active(cA))frameA(dt);
+    requestAnimationFrame(loop);
+  })(last);
+})();
+</script>
+</body>
+</html>
